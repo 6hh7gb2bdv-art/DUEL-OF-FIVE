@@ -108,18 +108,6 @@
   filter: drop-shadow(0 14px 14px rgb(0 0 0 / 28%));
 }
 
-.hero-mascot:nth-child(odd) {
-  transform: translateY(12px) rotate(-5deg);
-}
-
-.hero-mascot:nth-child(even) {
-  transform: translateY(-4px) rotate(4deg);
-}
-
-.hero-mascot-3 {
-  transform: translateY(-15px) !important;
-}
-
 .mascot-cloud {
   position: absolute;
   width: 210px;
