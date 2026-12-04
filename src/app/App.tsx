@@ -68,6 +68,7 @@ function ScorePips() {
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home");
   const [selectedElement, setSelectedElement] = useState<ElementId | null>(null);
+  const [rulesOpen, setRulesOpen] = useState(false);
   const selected = ELEMENTS.find((element) => element.id === selectedElement) ?? null;
 
   const openDuel = () => {
@@ -201,9 +202,36 @@ export default function App() {
             <BrandDots />
             <span>DUEL OF FIVE</span>
           </div>
-          <span className="preview-chip puffy-pill">PREVIEW</span>
+          <button
+            className="preview-chip puffy-pill puffy-button"
+            onClick={() => setRulesOpen(true)}
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={rulesOpen}
+          >
+            PREVIEW
+          </button>
         </header>
 
+        {rulesOpen && (
+          <div className="rules-overlay" role="presentation" onClick={() => setRulesOpen(false)}>
+            <section
+              className="rules-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="rules-title"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <h2 id="rules-title">Règles du jeu</h2>
+              <p>Choisis un élément parmi les cinq : chacun en bat deux et perd contre deux autres.</p>
+              <p>Le même élément des deux côtés donne une égalité : aucun point n’est marqué.</p>
+              <p>Le premier joueur à atteindre 3 points remporte le duel.</p>
+              <button className="primary-button puffy-button rules-close" onClick={() => setRulesOpen(false)} type="button">
+                Compris
+              </button>
+            </section>
+          </div>
+        )}
         <section className="home-content" aria-labelledby="home-title">
           <div className="showcase" aria-label="Les cinq éléments">
             <div className="showcase-stage">
