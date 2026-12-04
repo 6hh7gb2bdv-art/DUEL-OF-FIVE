@@ -4,13 +4,15 @@ A five-element competitive duel built around secret choices, anticipation and ad
 
 ## Current prototype
 
-The home screen offers one mode: Duel classique. The current playable build supports two players passing one device: each selects an element privately, the choices are revealed after both submissions, and the first player to three points wins. The player who starts first alternates each round.
+The current development priority is solo play: one player competes against an AI on a single device. The player selects one element, the AI selects one independently, both choices are revealed together, and the first to three points wins.
 
-Online matchmaking and secure server-authoritative multiplayer are not connected yet.
+There is no local two-player pass-and-play mode. Online human-versus-human matches on separate devices are planned for a later milestone.
+
+The current AI selects uniformly at random from the five elements. Difficulty levels and adaptive strategies are not implemented yet.
 
 ## Rules and engine
 
-Each element defeats exactly two others, loses to exactly two, and draws against itself. The full 25-pair matrix and typed match state machine live in `src/game/duel.ts`.
+Each element defeats exactly two others, loses to exactly two, and draws against itself. The full 25-pair matrix and typed match state live in `src/game/duel.ts`. AI selection is isolated in `src/game/ai.ts`.
 
 ## Visual direction
 
@@ -27,7 +29,7 @@ Five blobs share one silhouette and proportions, differentiated by color. The in
 
 ## Planned stack
 
-React + TypeScript + Vite, with Cloudflare for hosting and future backend services.
+React + TypeScript + Vite, with Cloudflare Pages for hosting and Cloudflare services considered for future online backend functionality.
 
 ## License
 
