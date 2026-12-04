@@ -63,7 +63,9 @@ describe("Puffy two-screen interface", () => {
     clickButton("Ignis");
 
     const ignis = container.querySelector<HTMLButtonElement>(".element-capsule--ignis");
-    const validation = container.querySelector<HTMLButtonElement>(".duel-action-area .primary-button");
+    const validation = container.querySelector<HTMLButtonElement>(
+      ".duel-action-area .primary-button",
+    );
 
     expect(ignis?.getAttribute("aria-pressed")).toBe("true");
     expect(ignis?.classList.contains("is-selected")).toBe(true);

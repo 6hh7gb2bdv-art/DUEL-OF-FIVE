@@ -90,7 +90,10 @@ export default function App() {
               <span>Accueil</span>
             </button>
             <div className="round-indicator">
-              <span className="round-dots" aria-hidden="true"><i /><i /></span>
+              <span className="round-dots" aria-hidden="true">
+                <i />
+                <i />
+              </span>
               <span>MANCHE 1</span>
               <b>•</b>
               <span>Premier à 3 points</span>
@@ -99,7 +102,9 @@ export default function App() {
 
           <section className="duel-content" aria-labelledby="duel-title">
             <div className="duel-heading">
-              <h1 className="duel-title" id="duel-title">À toi de jouer !</h1>
+              <h1 className="duel-title" id="duel-title">
+                À toi de jouer !
+              </h1>
               <p className="duel-intro">Choisis ton élément, l’IA va choisir le sien.</p>
             </div>
 
@@ -122,7 +127,9 @@ export default function App() {
                 <ScorePips />
               </div>
 
-              <span className="versus-badge" aria-label="contre">VS</span>
+              <span className="versus-badge" aria-label="contre">
+                VS
+              </span>
 
               <div className="player-column">
                 <article className="player-card player-card--ai">
@@ -158,7 +165,9 @@ export default function App() {
                       </span>
                       <span className="capsule-name">{element.name}</span>
                       <span className="capsule-label">{element.label}</span>
-                      <span className="capsule-check" aria-hidden="true">✓</span>
+                      <span className="capsule-check" aria-hidden="true">
+                        ✓
+                      </span>
                     </button>
                   );
                 })}
@@ -173,7 +182,9 @@ export default function App() {
                 title="La validation de manche sera raccordée dans la phase suivante."
               >
                 <span>VALIDER MON CHOIX</span>
-                <span className="button-arrow" aria-hidden="true">→</span>
+                <span className="button-arrow" aria-hidden="true">
+                  →
+                </span>
               </button>
             </div>
           </section>
@@ -197,7 +208,10 @@ export default function App() {
           <div className="showcase" aria-label="Les cinq éléments">
             <div className="showcase-stage">
               {ELEMENTS.map((element) => (
-                <div className={`showcase-character showcase-character--${element.id}`} key={element.id}>
+                <div
+                  className={`showcase-character showcase-character--${element.id}`}
+                  key={element.id}
+                >
                   <ElementArtwork element={element} className="showcase-art" />
                 </div>
               ))}
@@ -207,12 +221,16 @@ export default function App() {
           </div>
 
           <div className="home-copy">
-            <p className="home-kicker"><span>•</span> LE DUEL DES CINQ ÉLÉMENTS <span>•</span></p>
+            <p className="home-kicker">
+              <span>•</span> LE DUEL DES CINQ ÉLÉMENTS <span>•</span>
+            </p>
             <h1 className="home-title" id="home-title">
               <span>Lis ton adversaire.</span>
               <strong>Choisis ton élément.</strong>
             </h1>
-            <p className="home-subtitle">Cinq forces. Un adversaire. À toi d’avoir le dernier mot.</p>
+            <p className="home-subtitle">
+              Cinq forces. Un adversaire. À toi d’avoir le dernier mot.
+            </p>
           </div>
 
           <section className="mode-section" aria-labelledby="mode-title">
@@ -230,18 +248,33 @@ export default function App() {
                 <strong id="mode-title">Duel classique</strong>
                 <span className="mode-description">Choix simultanés · Premier à 3 points</span>
               </span>
-              <span className="mode-arrow" aria-hidden="true">➜</span>
+              <span className="mode-arrow" aria-hidden="true">
+                ➜
+              </span>
             </div>
-            <button className="primary-button puffy-button home-cta" onClick={openDuel} type="button">
+            <button
+              className="primary-button puffy-button home-cta"
+              onClick={openDuel}
+              type="button"
+            >
               <span>Jouer contre l’IA</span>
-              <span className="button-arrow" aria-hidden="true">➜</span>
+              <span className="button-arrow" aria-hidden="true">
+                ➜
+              </span>
             </button>
           </section>
         </section>
 
         <footer className="home-footer" aria-label="Les cinq éléments">
-          <span>IGNIS</span><i>•</i><span>AQUA</span><i>•</i><span>TERRA</span>
-          <i>•</i><span>FULGUR</span><i>•</i><span>SYLVA</span>
+          <span>IGNIS</span>
+          <i>•</i>
+          <span>AQUA</span>
+          <i>•</i>
+          <span>TERRA</span>
+          <i>•</i>
+          <span>FULGUR</span>
+          <i>•</i>
+          <span>SYLVA</span>
         </footer>
       </div>
     </main>
