@@ -146,7 +146,7 @@ export default function App() {
             </span>
             <span>DUEL OF FIVE</span>
           </div>
-          <span className="beta-chip">BETA</span>
+          <span className="beta-chip">PREVIEW</span>
         </header>
 
         <section className="home-content" aria-labelledby="home-title">
@@ -181,7 +181,7 @@ export default function App() {
               <span>MODE DE JEU</span>
               <span className="selection-count">1 DISPONIBLE</span>
             </div>
-            <button className="mode-card fluffy-surface" onClick={openDuel} type="button">
+            <div className="mode-card fluffy-surface">
               <span className="mode-emblem" aria-hidden="true">
                 <span className="mode-emblem-ring" />
                 <span className="mode-emblem-dots">
@@ -196,7 +196,7 @@ export default function App() {
                 <span className="mode-description">Choix simultané · Premier à 3 points</span>
               </span>
               <span className="mode-arrow" aria-hidden="true">→</span>
-            </button>
+            </div>
 
             <button className="primary-button fluffy-surface home-cta" onClick={openDuel} type="button">
               <span>Accéder au duel</span>
