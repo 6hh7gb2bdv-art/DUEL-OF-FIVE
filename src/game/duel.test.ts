@@ -26,7 +26,7 @@ describe("five-element matchup matrix", () => {
   });
 
   it("rejects invalid IDs at runtime", () => {
-    expect(() => resolveRound("unknown" as ElementId, "ignis")).toThrow();
+    expect(() => resolveRound("unknown" as unknown as ElementId, "ignis")).toThrow();
   });
 
   it("defines exactly 25 ordered matchups", () => {
