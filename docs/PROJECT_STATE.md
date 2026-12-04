@@ -15,42 +15,32 @@ DUEL OF FIVE is a simultaneous-selection 1v1 game inspired by rock-paper-scissor
 - Responsive web app, mobile-first.
 - Visual references are documented in `docs/DESIGN_SYSTEM.md`.
 
-## Repository baseline and current content
+## Repository status
 
-The public GitHub repository was initially empty. The project documentation and a React + TypeScript + Vite frontend foundation have now been added to the `main` branch.
+The repository began empty. Documentation and an initial React + TypeScript + Vite frontend scaffold are now committed to `main`.
 
-## Technical stack initialized
+## Technical foundation committed
 
 - React + TypeScript + Vite.
-- Vitest + jsdom for unit tests.
+- Vitest + jsdom test configuration.
 - ESLint + TypeScript ESLint.
-- Prettier.
-- GitHub Actions CI workflow.
-- Central CSS design tokens.
-- Typed element catalogue.
-- Cloudflare deployment is not yet configured.
-
-## Current milestone
-
-Milestone 1 — repository and frontend foundation.
-
-Added:
-- Project README and `.gitignore`.
-- Design system, game rules, architecture and roadmap documentation.
-- Vite application entry point and placeholder app shell.
-- Initial element catalogue and catalogue tests.
-- CSS tokens for core palette, element colors, spacing, radii, shadows and motion.
-- Initial formatting, lint, test and build scripts.
+- Prettier configuration and scripts.
 - GitHub Actions quality workflow.
+- Central CSS tokens and global styles.
+- Typed catalogue for the five elements.
+- Placeholder application shell.
+- Mascot asset naming and consistency requirements.
 
-Not yet completed:
-- Dependency lockfile and execution of local checks.
-- Full rules engine and matchup matrix tests.
-- Final mascot assets.
-- Final UI screens and fluffy components.
-- Cloudflare configuration/deployment.
-- Multiplayer.
-- Accounts and persistence.
+## Not yet verified or completed
+
+- No dependency lockfile has been generated.
+- Dependencies have not been installed in a real Node environment in this session.
+- CI has not yet been observed to pass.
+- The production build and test commands have not yet been executed.
+- Mascot production assets have not yet been added.
+- The complete matchup engine has not yet been implemented.
+- Cloudflare configuration/deployment has not yet been done.
+- Multiplayer, accounts and persistence remain future phases.
 
 ## Working rules
 
