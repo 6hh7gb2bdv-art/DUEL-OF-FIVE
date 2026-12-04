@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import BlobMascot from "../components/BlobMascot";
 import { ELEMENTS, type ElementId } from "../game/elements";
 
@@ -83,7 +83,7 @@ export default function App() {
                         setSelectedElement(element.id);
                         setIsLocked(false);
                       }}
-                      style={{ "--element-color": element.color } as React.CSSProperties}
+                      style={{ "--element-color": element.color } as CSSProperties}
                       type="button"
                     >
                       <span className="choice-glow" />
