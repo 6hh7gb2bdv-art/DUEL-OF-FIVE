@@ -148,6 +148,23 @@ describe("match state machine", () => {
     expect(resolved.score).toEqual({ player1: 1, player2: 0 });
   });
 
+
+  it("plays to the default target score of three points", () => {
+    let state = createMatchState();
+
+    for (let round = 0; round < 3; round += 1) {
+      state = playRound(state, "ignis", "fulgur");
+      if (round < 2) {
+        state = startNextRound(state);
+      }
+    }
+
+    expect(state.status).toBe("finished");
+    expect(state.winner).toBe("player2");
+    expect(state.score).toEqual({ player1: 0, player2: 3 });
+    expect(state.roundNumber).toBe(3);
+  });
+
   it("alternates the first player on the next round", () => {
     const roundOne = playRound(createMatchState(), "ignis", "aqua");
     const roundTwo = startNextRound(roundOne);
