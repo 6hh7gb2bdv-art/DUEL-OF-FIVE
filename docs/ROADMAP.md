@@ -1,0 +1,104 @@
+# DUEL OF FIVE — Roadmap
+
+## Phase 0 — Product and design foundation
+
+- [x] Define product concept.
+- [x] Define five element identities.
+- [x] Record fluffy visual direction.
+- [x] Define design tokens and component language.
+- [x] Define responsive and accessibility constraints.
+- [ ] Confirm the final matchup matrix.
+- [ ] Confirm match formats and timeout behavior.
+
+## Phase 1 — Repository and frontend scaffold
+
+- [ ] Initialize React + TypeScript + Vite.
+- [ ] Add formatting and linting.
+- [ ] Add Vitest.
+- [ ] Add a basic GitHub Actions workflow.
+- [ ] Create CSS token layer.
+- [ ] Add initial app shell with no final screen design.
+- [ ] Verify local development and production build.
+
+## Phase 2 — Rules engine
+
+- [ ] Define strongly typed element IDs.
+- [ ] Implement matchup matrix in one canonical module.
+- [ ] Test all 25 matchup pairs.
+- [ ] Assert each element has exactly two wins, two losses and one draw.
+- [ ] Implement round resolution.
+- [ ] Implement match scoring (first to 3 / first to 5).
+- [ ] Implement tie handling.
+- [ ] Implement timeout and disconnect policy.
+- [ ] Keep engine pure and UI-independent.
+
+## Phase 3 — Local playable prototype
+
+- [ ] Render five selectable mascots.
+- [ ] Implement hidden selection simulation for two local players.
+- [ ] Reveal results only after both selections.
+- [ ] Show round outcome and updated score.
+- [ ] Show match victory.
+- [ ] Add rematch and reset.
+- [ ] Test mobile and desktop interaction.
+
+## Phase 4 — Online 1v1
+
+- [ ] Select matchmaking model.
+- [ ] Add Cloudflare Worker API.
+- [ ] Add authoritative match state using Durable Objects or a justified alternative.
+- [ ] Use WebSockets for live events if required.
+- [ ] Persist match results only after server resolution.
+- [ ] Prevent duplicate submissions and replayed actions.
+- [ ] Handle disconnect, reconnect and abandoned games.
+- [ ] Test two independent browser sessions.
+
+## Phase 5 — Accounts and persistence
+
+- [ ] Define account/authentication approach.
+- [ ] Add D1 schema only when required.
+- [ ] Store profiles and public identifiers.
+- [ ] Store match summaries.
+- [ ] Add data retention and privacy decisions.
+- [ ] Keep personal data minimal.
+
+## Phase 6 — Statistics and psychology layer
+
+- [ ] Compute element usage counts.
+- [ ] Compute win/loss/draw rates.
+- [ ] Keep lifetime and recent statistics separate.
+- [ ] Show recent selections with timestamps/round context.
+- [ ] Mark automatic or forfeited selections explicitly.
+- [ ] Avoid presenting tiny samples as reliable tendencies.
+
+## Phase 7 — Competitive systems
+
+- [ ] Select and test a rating model.
+- [ ] Add rating history.
+- [ ] Add seasonal rankings.
+- [ ] Add streaks and personal records.
+- [ ] Add tournament support only after match reliability is established.
+
+## Phase 8 — Visual production
+
+- [ ] Produce or commission five consistent transparent mascot assets.
+- [ ] Implement fluffy design tokens and reusable components.
+- [ ] Build responsive lobby and match screens.
+- [ ] Add selected, result, loading and error states.
+- [ ] Optimize images and transitions.
+- [ ] Validate keyboard and screen-reader access.
+
+## Phase 9 — Quality and release
+
+- [ ] Complete unit and integration test coverage for core rules.
+- [ ] Test concurrent matches and failure cases.
+- [ ] Run dependency and security checks.
+- [ ] Verify Cloudflare free quotas.
+- [ ] Configure production deployment.
+- [ ] Perform small closed playtest.
+- [ ] Review rematch rate and player comprehension.
+- [ ] Publish only after core reliability is demonstrated.
+
+## Release principle
+
+The first public prototype should prove that the core duel is understandable, fair, responsive and replayable. Advanced competition and account features must not delay that proof.
