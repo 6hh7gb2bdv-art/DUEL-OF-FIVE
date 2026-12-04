@@ -67,9 +67,11 @@ The AI currently uses uniform random selection. The random source is injectable 
 
 ## Proposed Cloudflare services
 
-### Static frontend
+### Static frontend and Git deployment
 
-Cloudflare Pages is a suitable host for the Vite frontend. Build command: `npm run build`; output directory: `dist`.
+Use Cloudflare Workers Builds for the Git-connected deployment of this new React + Vite application. Cloudflare currently recommends Workers Builds for new Git-connected applications. The build command is `npm run build`; the deploy command is `npx wrangler deploy`. The app can initially deploy as a static-asset Worker with SPA fallback; a backend Worker entrypoint is not required for solo mode.
+
+If the repository has no Wrangler configuration, Wrangler can detect the project and create a configuration change for review. Review that generated change before production deployment. Do not add a backend API or storage binding until the online mode requires it.
 
 ### Online API and authoritative match state
 
