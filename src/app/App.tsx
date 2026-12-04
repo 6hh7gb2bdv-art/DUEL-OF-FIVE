@@ -1,28 +1,94 @@
 import { useState, type CSSProperties } from "react";
 import BlobMascot from "../components/BlobMascot";
 import { ELEMENTS, type ElementId } from "../game/elements";
+import {
+  beginOpponentSelection,
+  createMatchState,
+  getOutcomeLabel,
+  getPlayerLabel,
+  startNextRound,
+  submitSelection,
+  type MatchState,
+} from "../game/duel";
 
 type Screen = "home" | "duel";
 
+function getElement(elementId: ElementId | null) {
+  return ELEMENTS.find((element) => element.id === elementId) ?? null;
+}
+
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home");
-  const [selectedElement, setSelectedElement] = useState<ElementId | null>(null);
-  const [isLocked, setIsLocked] = useState(false);
+  const [match, setMatch] = useState<MatchState | null>(null);
+  const [draftChoice, setDraftChoice] = useState<ElementId | null>(null);
 
   const openDuel = () => {
-    setSelectedElement(null);
-    setIsLocked(false);
+    setMatch(createMatchState(3));
+    setDraftChoice(null);
     setScreen("duel");
   };
 
   const returnHome = () => {
     setScreen("home");
-    setSelectedElement(null);
-    setIsLocked(false);
+    setMatch(null);
+    setDraftChoice(null);
   };
 
-  if (screen === "duel") {
-    const selected = ELEMENTS.find((element) => element.id === selectedElement);
+  const confirmSelection = () => {
+    if (!match || !draftChoice || match.status !== "selecting") {
+      return;
+    }
+
+    setMatch(submitSelection(match, match.activePlayer, draftChoice));
+    setDraftChoice(null);
+  };
+
+  const continueHandoff = () => {
+    if (match?.status === "handoff") {
+      setMatch(beginOpponentSelection(match));
+    }
+  };
+
+  const continueRound = () => {
+    if (match?.status === "round-complete") {
+      setMatch(startNextRound(match));
+      setDraftChoice(null);
+    }
+  };
+
+  const replayMatch = () => {
+    setMatch(createMatchState(3));
+    setDraftChoice(null);
+  };
+
+  if (screen === "duel" && match) {
+    const selected = getElement(draftChoice);
+    const player1Element = match.lastRound
+      ? getElement(match.lastRound.player1Choice)
+      : null;
+    const player2Element = match.lastRound
+      ? getElement(match.lastRound.player2Choice)
+      : null;
+    const isSelecting = match.status === "selecting";
+    const isHandoff = match.status === "handoff";
+    const isRoundComplete = match.status === "round-complete";
+    const isFinished = match.status === "finished";
+
+    const title = isFinished
+      ? "Le duel est terminé."
+      : isRoundComplete
+        ? "Manche terminée."
+        : isHandoff
+          ? "Passe l'appareil."
+          : `${getPlayerLabel(match.activePlayer)}, à toi de jouer.`;
+
+    const description = isFinished
+      ? `${getPlayerLabel(match.winner!)} remporte le duel.`
+      : isRoundComplete
+        ? "Les deux choix ont été révélés."
+        : isHandoff
+          ? "Le premier choix est verrouillé et reste caché."
+          : "Choisis secrètement un élément parmi les cinq.";
 
     return (
       <main className="app-shell">
@@ -45,87 +111,165 @@ export default function App() {
           <section className="duel-content" aria-labelledby="duel-title">
             <div className="screen-kicker">
               <span className="kicker-dot" />
-              MODE CLASSIQUE
+              {isFinished
+                ? "MATCH TERMINÉ"
+                : isRoundComplete
+                  ? "RÉSULTAT DE LA MANCHE"
+                  : isHandoff
+                    ? "RELAIS DU TÉLÉPHONE"
+                    : `MANCHE ${match.roundNumber} · ${getPlayerLabel(match.activePlayer).toUpperCase()}`}
             </div>
             <h1 className="duel-title" id="duel-title">
-              Choisis ton <span>élément.</span>
+              {title}
             </h1>
-            <p className="duel-intro">
-              Cinq éléments. Deux joueurs. Un seul choix à faire.
-            </p>
+            <p className="duel-intro">{description}</p>
 
             <div className="opponent-strip fluffy-surface">
               <span className="opponent-orb" aria-hidden="true">
                 <span />
               </span>
               <div>
-                <span className="strip-label">DUEL EN LIGNE</span>
-                <p>La recherche d’adversaire arrive bientôt.</p>
+                <span className="strip-label">DUEL LOCAL · 2 JOUEURS</span>
+                <p>Les choix sont révélés ensemble après les deux validations.</p>
               </div>
-              <span className="coming-chip">APERÇU</span>
+              <span className="coming-chip">LOCAL</span>
             </div>
 
-            <div className="element-section">
-              <div className="section-heading">
-                <span>TON ÉLÉMENT</span>
-                <span className="selection-count">{selected ? "1 / 1" : "CHOISIS 1"}</span>
-              </div>
-              <div className="element-grid">
-                {ELEMENTS.map((element) => {
-                  const active = selectedElement === element.id;
-
-                  return (
-                    <button
-                      aria-pressed={active}
-                      className={`element-choice fluffy-surface${active ? " is-selected" : ""}`}
-                      key={element.id}
-                      onClick={() => {
-                        setSelectedElement(element.id);
-                        setIsLocked(false);
-                      }}
-                      style={{ "--element-color": element.color } as CSSProperties}
-                      type="button"
-                    >
-                      <span className="choice-glow" />
-                      <BlobMascot color={element.color} size="medium" />
-                      <span className="choice-name">{element.name}</span>
-                      <span className="choice-label">{element.label}</span>
-                      {active && <span className="selected-mark" aria-label="Sélectionné">✓</span>}
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="mode-card fluffy-surface" aria-label="Score de la partie">
+              <span className="mode-copy">
+                <span className="mode-overline">JOUEUR 1</span>
+                <strong>{match.score.player1}</strong>
+              </span>
+              <span className="mode-copy">
+                <span className="mode-overline">MANCHE {match.roundNumber}</span>
+                <strong>—</strong>
+              </span>
+              <span className="mode-copy">
+                <span className="mode-overline">JOUEUR 2</span>
+                <strong>{match.score.player2}</strong>
+              </span>
+              <span className="mode-description">Premier à {match.targetScore} points</span>
             </div>
+
+            {isSelecting && (
+              <div className="element-section">
+                <div className="section-heading">
+                  <span>CHOIX DE {getPlayerLabel(match.activePlayer).toUpperCase()}</span>
+                  <span className="selection-count">{selected ? "1 / 1" : "CHOISIS 1"}</span>
+                </div>
+                <div className="element-grid">
+                  {ELEMENTS.map((element) => {
+                    const active = draftChoice === element.id;
+
+                    return (
+                      <button
+                        aria-pressed={active}
+                        className={`element-choice fluffy-surface${active ? " is-selected" : ""}`}
+                        key={element.id}
+                        onClick={() => setDraftChoice(element.id)}
+                        style={{ "--element-color": element.color } as CSSProperties}
+                        type="button"
+                      >
+                        <span className="choice-glow" />
+                        <BlobMascot color={element.color} size="medium" />
+                        <span className="choice-name">{element.name}</span>
+                        <span className="choice-label">{element.label}</span>
+                        {active && (
+                          <span className="selected-mark" aria-label="Sélectionné">
+                            ✓
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {isHandoff && (
+              <div className="locked-message fluffy-surface" role="status">
+                <span className="opponent-orb" aria-hidden="true">
+                  <span />
+                </span>
+                <div>
+                  <strong>Choix verrouillé.</strong>
+                  <span>
+                    Passe l'appareil à {getPlayerLabel(match.activePlayer)} sans révéler le choix
+                    précédent.
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {(isRoundComplete || isFinished) && match.lastRound && player1Element && player2Element && (
+              <>
+                <div className="opponent-strip fluffy-surface">
+                  <BlobMascot color={player1Element.color} size="small" />
+                  <div>
+                    <span className="strip-label">JOUEUR 1</span>
+                    <p>{player1Element.name}</p>
+                  </div>
+                  <span className="coming-chip">VS</span>
+                  <BlobMascot color={player2Element.color} size="small" />
+                  <div>
+                    <span className="strip-label">JOUEUR 2</span>
+                    <p>{player2Element.name}</p>
+                  </div>
+                </div>
+                <div className="locked-message fluffy-surface" role="status">
+                  <div>
+                    <strong>
+                      {match.lastRound.outcome === "draw"
+                        ? "Égalité — aucun point."
+                        : getOutcomeLabel(match.lastRound.outcome)}
+                    </strong>
+                    <span>
+                      {match.lastRound.outcome === "draw"
+                        ? "Les deux joueurs ont choisi le même élément."
+                        : "Un point est ajouté au score du gagnant."}
+                    </span>
+                  </div>
+                </div>
+              </>
+            )}
 
             <div className="duel-action-area">
-              {isLocked && selected ? (
-                <div className="locked-message fluffy-surface" role="status">
-                  <BlobMascot color={selected.color} size="small" />
-                  <div>
-                    <strong>{selected.name} est verrouillé.</strong>
-                    <span>Ce choix est enregistré dans cet aperçu local.</span>
-                  </div>
-                  <button
-                    className="change-choice"
-                    onClick={() => setIsLocked(false)}
-                    type="button"
-                  >
-                    Modifier
-                  </button>
-                </div>
-              ) : (
+              {isSelecting && (
                 <button
                   className="primary-button fluffy-surface"
-                  disabled={!selectedElement}
-                  onClick={() => setIsLocked(true)}
+                  disabled={!draftChoice}
+                  onClick={confirmSelection}
                   type="button"
                 >
-                  <span>{selectedElement ? "Verrouiller mon choix" : "Choisis un élément"}</span>
+                  <span>{selected ? "Verrouiller mon choix" : "Choisis un élément"}</span>
                   <span className="button-arrow" aria-hidden="true">→</span>
                 </button>
               )}
+
+              {isHandoff && (
+                <button className="primary-button fluffy-surface" onClick={continueHandoff} type="button">
+                  <span>{getPlayerLabel(match.activePlayer)}, c'est à toi</span>
+                  <span className="button-arrow" aria-hidden="true">→</span>
+                </button>
+              )}
+
+              {isRoundComplete && (
+                <button className="primary-button fluffy-surface" onClick={continueRound} type="button">
+                  <span>Manche suivante</span>
+                  <span className="button-arrow" aria-hidden="true">→</span>
+                </button>
+              )}
+
+              {isFinished && (
+                <button className="primary-button fluffy-surface" onClick={replayMatch} type="button">
+                  <span>Rejouer</span>
+                  <span className="button-arrow" aria-hidden="true">→</span>
+                </button>
+              )}
+
               <p className="prototype-note">
-                Prototype visuel : les choix simultanés et le matchmaking seront connectés ensuite.
+                Partie locale à deux joueurs sur le même appareil. Le choix du premier joueur reste
+                caché pendant le relais.
               </p>
             </div>
           </section>
@@ -191,9 +335,9 @@ export default function App() {
                 </span>
               </span>
               <span className="mode-copy">
-                <span className="mode-overline">1 CONTRE 1</span>
+                <span className="mode-overline">1 CONTRE 1 · LOCAL</span>
                 <strong id="mode-title">Duel classique</strong>
-                <span className="mode-description">Choix simultané · Premier à 3 points</span>
+                <span className="mode-description">Choix cachés · Premier à 3 points</span>
               </span>
               <span className="mode-arrow" aria-hidden="true">→</span>
             </div>
