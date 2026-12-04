@@ -23,6 +23,10 @@ There is no local two-player pass-and-play mode on one phone.
 - No local two-player handoff UI.
 - Existing CSS files were not changed for the solo AI integration.
 
+## Validation gate
+
+The current-main quality gate must pass formatting, lint, unit tests and the production build before the solo prototype is considered validated. Dependency audit findings are tracked separately and must be reviewed before release.
+
 ## Tests
 
 - Exhaustive tests over all 25 ordered matchups.
