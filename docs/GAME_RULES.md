@@ -2,7 +2,7 @@
 
 ## Core concept
 
-Two players secretly and simultaneously select one of five elements. Each element defeats two others, loses to two others, and draws against itself.
+Two players commit one hidden choice each from five elements. In online play the choices are submitted simultaneously. The current local prototype uses a private device handoff: the first choice is locked and hidden while the second player selects, then both are revealed together. Each element defeats two others, loses to two others, and draws against itself.
 
 ## Elements
 
