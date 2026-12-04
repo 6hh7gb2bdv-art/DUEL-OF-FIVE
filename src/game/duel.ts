@@ -235,3 +235,57 @@ export function getOutcomeLabel(outcome: RoundOutcome): string {
 
 /** All element IDs in stable catalogue order, useful for exhaustive validation. */
 export const ELEMENT_ORDER = ELEMENTS.map((element) => element.id);
+
+
+/**
+ * Resolves one simultaneous round for a human-versus-opponent match.
+ * Player 1 is the human and Player 2 is the opponent. Both choices are
+ * committed together, so no local handoff phase is needed.
+ */
+export function resolveMatchRound(
+  state: MatchState,
+  playerChoice: ElementId,
+  opponentChoice: ElementId,
+): MatchState {
+  if (state.status !== "selecting") {
+    throw new Error("A round can only be resolved during the selecting phase.");
+  }
+
+  if (state.choices.player1 !== null || state.choices.player2 !== null) {
+    throw new Error("A selection has already been submitted for this round.");
+  }
+
+  if (!isElementId(playerChoice) || !isElementId(opponentChoice)) {
+    throw new Error("Both selections must be valid element IDs.");
+  }
+
+  const outcome = resolveRound(playerChoice, opponentChoice);
+  const score: MatchScore = {
+    player1: state.score.player1 + (outcome === "player1" ? 1 : 0),
+    player2: state.score.player2 + (outcome === "player2" ? 1 : 0),
+  };
+
+  const winner: PlayerId | null =
+    score.player1 >= state.targetScore
+      ? "player1"
+      : score.player2 >= state.targetScore
+        ? "player2"
+        : null;
+
+  return {
+    ...state,
+    choices: {
+      player1: playerChoice,
+      player2: opponentChoice,
+    },
+    score,
+    status: winner === null ? "round-complete" : "finished",
+    lastRound: {
+      roundNumber: state.roundNumber,
+      player1Choice: playerChoice,
+      player2Choice: opponentChoice,
+      outcome,
+    },
+    winner,
+  };
+}
