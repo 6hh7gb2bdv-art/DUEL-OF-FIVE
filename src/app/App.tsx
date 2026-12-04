@@ -228,10 +228,12 @@ export default function App() {
             >
               <h2 id="rules-title">Règles du jeu</h2>
               <p>
-                Choisis un élément parmi les cinq : chacun en bat deux et perd contre deux autres.
+                Choisis un élément parmi les cinq : chacun en bat deux et perd contre
+                deux autres.
               </p>
               <p>
-                Le même élément des deux côtés donne une égalité : aucun point n’est marqué.
+                Le même élément des deux côtés donne une égalité : aucun point
+                n’est marqué.
               </p>
               <p>
                 Le premier joueur à atteindre 3 points remporte le duel.
