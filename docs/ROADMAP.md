@@ -22,8 +22,22 @@
 - [ ] Verify development and production build.
 - [ ] Verify CI results.
 
-## Phase 2 — Rules engine
+## Phase 2 — Initial visual flow
 
+- [x] Build home screen.
+- [x] Show exactly one mode: Duel classique.
+- [x] Add one primary action to access the duel.
+- [x] Build duel entry / element selection screen.
+- [x] Implement local element selection and confirmation preview.
+- [x] Add back navigation to home.
+- [x] Use one shared blob component with five color variants.
+- [x] Add mobile responsive layout and reduced-motion handling.
+- [ ] Replace CSS mascot placeholders with final transparent blob assets.
+- [ ] Validate screens in a browser at mobile and desktop sizes.
+
+## Phase 3 — Rules engine
+
+- [ ] Confirm and approve a consistent 5-element matchup matrix.
 - [ ] Define strongly typed element IDs.
 - [ ] Implement matchup matrix in one canonical module.
 - [ ] Test all 25 matchup pairs.
@@ -34,17 +48,15 @@
 - [ ] Implement timeout and disconnect policy.
 - [ ] Keep engine pure and UI-independent.
 
-## Phase 3 — Local playable prototype
+## Phase 4 — Local playable prototype
 
-- [ ] Render five selectable mascots.
-- [ ] Implement hidden selection simulation for two local players.
-- [ ] Reveal results only after both selections.
+- [ ] Implement full round sequence and simultaneous reveal simulation.
 - [ ] Show round outcome and updated score.
 - [ ] Show match victory.
 - [ ] Add rematch and reset.
 - [ ] Test mobile and desktop interaction.
 
-## Phase 4 — Online 1v1
+## Phase 5 — Online 1v1
 
 - [ ] Select matchmaking model.
 - [ ] Add Cloudflare Worker API.
@@ -55,7 +67,7 @@
 - [ ] Handle disconnect, reconnect and abandoned games.
 - [ ] Test two independent browser sessions.
 
-## Phase 5 — Accounts and persistence
+## Phase 6 — Accounts and persistence
 
 - [ ] Define account/authentication approach.
 - [ ] Add D1 schema only when required.
@@ -64,7 +76,7 @@
 - [ ] Add data retention and privacy decisions.
 - [ ] Keep personal data minimal.
 
-## Phase 6 — Statistics and psychology layer
+## Phase 7 — Statistics and psychology layer
 
 - [ ] Compute element usage counts.
 - [ ] Compute win/loss/draw rates.
@@ -73,22 +85,13 @@
 - [ ] Mark automatic or forfeited selections explicitly.
 - [ ] Avoid presenting tiny samples as reliable tendencies.
 
-## Phase 7 — Competitive systems
+## Phase 8 — Competitive systems
 
 - [ ] Select and test a rating model.
 - [ ] Add rating history.
 - [ ] Add seasonal rankings.
 - [ ] Add streaks and personal records.
 - [ ] Add tournament support only after match reliability is established.
-
-## Phase 8 — Visual production
-
-- [ ] Produce or commission five consistent transparent mascot assets.
-- [x] Define fluffy design tokens and reusable component language.
-- [ ] Build responsive lobby and match screens.
-- [ ] Add selected, result, loading and error states.
-- [ ] Optimize images and transitions.
-- [ ] Validate keyboard and screen-reader access.
 
 ## Phase 9 — Quality and release
 
