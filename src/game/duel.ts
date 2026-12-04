@@ -70,10 +70,18 @@ export const MATCHUP_MATRIX: Record<ElementId, Record<ElementId, RoundOutcome>> 
   },
 };
 
+export function isElementId(value: unknown): value is ElementId {
+  return ELEMENTS.some((element) => element.id === value);
+}
+
 export function resolveRound(
   player1Choice: ElementId,
   player2Choice: ElementId,
 ): RoundOutcome {
+  if (!isElementId(player1Choice) || !isElementId(player2Choice)) {
+    throw new Error("Both selections must be valid element IDs.");
+  }
+
   return MATCHUP_MATRIX[player1Choice][player2Choice];
 }
 
@@ -120,6 +128,10 @@ export function submitSelection(
 
   if (state.choices[player] !== null) {
     throw new Error("This player has already submitted a selection.");
+  }
+
+  if (!isElementId(choice)) {
+    throw new Error("The selected element is invalid.");
   }
 
   const choices = {
