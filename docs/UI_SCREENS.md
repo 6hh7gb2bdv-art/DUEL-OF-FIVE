@@ -5,35 +5,35 @@
 Two screens only:
 
 1. Home screen.
-2. Classic duel screen.
+2. Solo duel screen.
 
-There is one game mode: **Duel classique**. Do not add a mode carousel, shop, profile hub, social feed or other navigation at this stage.
+There is one game mode: **Duel classique — Solo contre IA**. Do not add a mode carousel, shop, profile hub, social feed or other navigation at this stage.
 
 ## Home screen
 
 - Compact brand header.
 - Five identical blob mascots; same markup, silhouette, proportions and eye placement, with color as the only identity change.
 - Short product headline and one-line explanation.
-- One mode card: Duel classique (1v1, hidden choices, first to 3).
-- One primary action: Accéder au duel.
+- One mode card: Duel classique (solo contre IA, first to 3).
+- One primary action: Jouer contre l'IA.
 - Small footer listing the five element names.
 
 The mode card is informational. The primary CTA is the only action that enters the duel screen.
 
-## Duel screen
+## Solo duel screen
 
-The same duel screen renders the local match state without introducing a new visual theme.
+The solo duel screen uses the existing visual system.
 
 - Back-to-home control.
 - Match label, round number and score.
+- Opponent label: Intelligence artificielle.
 - Five selectable element tiles, each using the shared blob component and its element color.
-- The active player selects one element and locks it.
-- After the first lock, the UI enters a handoff state. The first choice is not rendered; the device is passed to the other player.
-- The second player selects and locks one element.
-- Only after the second lock are both choices shown and the outcome resolved.
+- The player selects one element.
+- The AI independently selects one element when the player confirms.
+- Both choices are revealed together after confirmation.
+- The round result and score are displayed.
 - A draw awards no point.
 - The score is first to 3 decisive points.
-- The player who selects first alternates each round.
 - The next-round action appears after a completed non-final round.
 - The replay action appears after a winner is determined.
 - Back navigation returns to home and clears the local match.
@@ -41,28 +41,29 @@ The same duel screen renders the local match state without introducing a new vis
 ## Visual implementation
 
 - Reuse the pre-existing CSS classes and fluffy surfaces.
-- No new CSS or visual theme is required for the local match flow.
+- No new CSS or visual theme is required for solo gameplay.
 - Mobile-first and responsive layout remain unchanged.
 - Mascots are currently shared CSS placeholders for final transparent rendered assets.
 - Reduced-motion preference and visible keyboard focus remain in place.
 
 ## Scope boundary
 
-- The current match is local pass-and-play on one device.
-- The hidden handoff is a usability convention, not a security boundary: the first choice remains in client memory.
+- Current mode: one human against a local AI on one device.
+- The AI currently chooses uniformly at random; adaptive strategy and difficulty levels are not implemented.
+- No local two-player mode is planned.
 - No matchmaking, online opponent, server authority, account, persistence or network action is implemented.
 
 ## Acceptance criteria
 
-- Home shows exactly one mode.
-- One CTA starts a new local match.
+- Home shows exactly one solo mode.
+- One CTA starts a new match against the AI.
 - Back returns to home.
 - Five blobs share exactly the same geometry and are only recolored.
 - One element can be selected at a time.
-- The first selection is not displayed during handoff.
-- The round resolves only after both selections are submitted.
+- The AI chooses one element after player confirmation.
+- Both choices are revealed together after confirmation.
 - All 25 ordered matchups are resolved by the engine.
 - Draws do not change the score.
 - Match ends at three points and supports replay.
-- The first player alternates between rounds.
+- Next round resets choices and preserves the score.
 - No CSS file changes are required for gameplay integration.
