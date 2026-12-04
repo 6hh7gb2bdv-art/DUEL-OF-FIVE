@@ -8,7 +8,7 @@ Each player secretly chooses one of five elements. Every element defeats exactly
 
 ## Current prototype
 
-The first visual flow contains a home screen with one mode (Duel classique), plus a duel entry screen with local element selection. Matchmaking and live simultaneous play are not connected yet.
+The first visual flow contains a home screen with one mode (Duel classique), plus a duel entry screen with local element selection. All five blobs share the same shape and proportions; only their color changes. Matchmaking and live simultaneous play are not connected yet.
 
 ## Visual direction
 
