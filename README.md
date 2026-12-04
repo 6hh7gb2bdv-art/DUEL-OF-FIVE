@@ -6,17 +6,18 @@ A simultaneous-selection 1v1 strategy game built around five elements, opponent 
 
 Each player secretly chooses one of five elements. Every element defeats exactly two others, loses to exactly two and draws against itself.
 
+## Current prototype
+
+The first visual flow contains a home screen with one mode (Duel classique), plus a duel entry screen with local element selection. Matchmaking and live simultaneous play are not connected yet.
+
 ## Visual direction
 
-Glossy gel/blob elemental mascots paired with a tactile fluffy interface. See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
-
-## Project status
-
-The repository is at the design/foundation stage. Application source code and Cloudflare deployment have not yet been added.
+Glossy gel/blob mascots sharing one silhouette across five colors, paired with a tactile fluffy interface. See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) and [docs/UI_SCREENS.md](docs/UI_SCREENS.md).
 
 ## Documentation
 
 - [Design system](docs/DESIGN_SYSTEM.md)
+- [Initial UI screens](docs/UI_SCREENS.md)
 - [Game rules](docs/GAME_RULES.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
@@ -24,7 +25,7 @@ The repository is at the design/foundation stage. Application source code and Cl
 
 ## Planned stack
 
-React + TypeScript + Vite, with Cloudflare for hosting and future backend services. The first implementation milestone is a local playable prototype before adding online multiplayer.
+React + TypeScript + Vite, with Cloudflare for hosting and future backend services. The next engineering milestone is to verify the visual flow and implement the tested five-element rules engine.
 
 ## License
 
