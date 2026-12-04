@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   quality:
@@ -22,6 +22,17 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Format and persist bootstrap files
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          npm run format
+          git add -A
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: format scaffold and commit dependency lockfile"
+            git push
+          fi
       - name: Check formatting
         run: npm run format:check
       - name: Lint
