@@ -31,7 +31,9 @@ There is no local two-player pass-and-play mode on one phone.
 - Match initialization and target-score validation.
 - Round resolution, draw scoring, match completion and invalid transition tests.
 - AI selection tests for all five element buckets and invalid random values.
-- Previous verified run: 42 tests passed and Vite production build succeeded on an earlier engine commit. The new AI tests and solo UI require the current-head CI run to complete before this state is fully validated.
+- React UI tests for starting a solo match, resolving a round, revealing choices and advancing the score.
+- Previous verified run: 44 tests passed, lint and production build succeeded on commit `dc3be9f`; that run predates the latest solo UI test additions.
+- Current-head CI has not yet been observed. The workflow now generates a temporary lockfile before `npm ci`, and captures the npm audit report and lockfile as short-lived artifacts so they can be reviewed and committed deliberately.
 
 ## Current limitations
 
@@ -39,7 +41,8 @@ There is no local two-player pass-and-play mode on one phone.
 - Difficulty levels are not implemented.
 - Online matchmaking, server-authoritative state, accounts, persistence and ranked play are not implemented.
 - Cloudflare Pages has not been connected to the repository yet.
-- npm install previously reported three dependency audit findings (one moderate and two critical); these require a targeted review before release.
+- npm install previously reported three dependency audit findings (one moderate and two critical). The detailed audit report has not yet been retrieved; no vulnerability is claimed fixed.
+- A committed `package-lock.json` is still missing. Reproducible installation is not complete until the generated lockfile is reviewed and committed.
 
 ## Deployment target
 
