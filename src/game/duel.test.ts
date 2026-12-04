@@ -6,6 +6,7 @@ import {
   createMatchState,
   getOutcomeLabel,
   getPlayerLabel,
+  isElementId,
   resolveRound,
   startNextRound,
   submitSelection,
@@ -15,6 +16,19 @@ import {
 const elementIds = ELEMENTS.map((element) => element.id);
 
 describe("five-element matchup matrix", () => {
+  it("recognizes only the five declared element IDs", () => {
+    for (const element of elementIds) {
+      expect(isElementId(element)).toBe(true);
+    }
+
+    expect(isElementId("unknown")).toBe(false);
+    expect(isElementId(null)).toBe(false);
+  });
+
+  it("rejects invalid IDs at runtime", () => {
+    expect(() => resolveRound("unknown" as ElementId, "ignis")).toThrow();
+  });
+
   it("defines exactly 25 ordered matchups", () => {
     const allMatchups = elementIds.flatMap((player1) =>
       elementIds.map((player2) => MATCHUP_MATRIX[player1][player2]),
@@ -184,6 +198,7 @@ describe("match state machine", () => {
 
     const afterFirst = submitSelection(initial, "player1", "ignis");
     expect(() => submitSelection(afterFirst, "player1", "aqua")).toThrow();
+    expect(() => submitSelection(initial, "player1", "unknown" as ElementId)).toThrow();
   });
 
   it("returns stable player and outcome labels", () => {
