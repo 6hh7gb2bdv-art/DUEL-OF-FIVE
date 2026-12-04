@@ -3,7 +3,7 @@ import { ELEMENTS, type ElementId } from "../game/elements";
 
 type Screen = "home" | "duel";
 
-function ElementMascot({ id, name }: { id: ElementId; name: string }) {
+function ElementMascot({ id }: { id: ElementId }) {
   return (
     <span className={`element-mascot mascot-${id}`} aria-hidden="true">
       <img
@@ -76,7 +76,7 @@ export default function App() {
                 <div className={`player-slot ${selectedElement ? "has-selection" : ""}`}>
                   {selectedElement ? (
                     <>
-                      <ElementMascot id={selectedElement.id} name={selectedElement.name} />
+                      <ElementMascot id={selectedElement.id} />
                       <strong>{selectedElement.name}</strong>
                     </>
                   ) : (
@@ -122,7 +122,7 @@ export default function App() {
                       type="button"
                     >
                       <span className="capsule-well">
-                        <ElementMascot id={element.id} name={element.name} />
+                        <ElementMascot id={element.id} />
                       </span>
                       <strong>{element.name}</strong>
                       <span>{element.label}</span>
