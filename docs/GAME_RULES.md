@@ -14,15 +14,15 @@ Two players secretly and simultaneously select one of five elements. Each elemen
 
 ## Matchup matrix
 
-The matrix below is a provisional balanced cycle and must be treated as the only source of truth once approved.
+The matrix below is one mathematically balanced provisional cycle. It is not yet approved as the final thematic matchup design.
 
 | Element | Beats | Loses to | Draw |
 |---|---|---|---|
-| Ignis | Terra, Fulgur | Aqua, Sylva | Ignis |
-| Aqua | Ignis, Sylva | Terra, Fulgur | Aqua |
-| Terra | Aqua, Fulgur | Ignis, Sylva | Terra |
-| Fulgur | Ignis, Sylva | Aqua, Terra | Fulgur |
-| Sylva | Terra, Aqua | Ignis, Fulgur | Sylva |
+| Ignis | Aqua, Terra | Fulgur, Sylva | Ignis |
+| Aqua | Terra, Fulgur | Ignis, Sylva | Aqua |
+| Terra | Fulgur, Sylva | Ignis, Aqua | Terra |
+| Fulgur | Sylva, Ignis | Aqua, Terra | Fulgur |
+| Sylva | Ignis, Aqua | Terra, Fulgur | Sylva |
 
 ### Matrix validation
 
