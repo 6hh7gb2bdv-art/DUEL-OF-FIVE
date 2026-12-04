@@ -108,6 +108,7 @@ describe("Puffy two-screen interface", () => {
     expect(container.querySelector('[role="dialog"]')).not.toBeNull();
     expect(container.textContent).toContain("Règles du jeu");
     expect(container.textContent).toContain("chacun en bat deux et perd contre deux autres");
+    expect(container.textContent).toContain("aucun point n’est marqué");
     expect(container.textContent).toContain("Le premier joueur à atteindre 3 points");
     clickButton("Compris");
     expect(container.querySelector('[role="dialog"]')).toBeNull();
