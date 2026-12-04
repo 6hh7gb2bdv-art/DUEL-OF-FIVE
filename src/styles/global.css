@@ -347,24 +347,10 @@
   padding: 18px;
   border-radius: 27px;
   color: #32152f;
-  cursor: pointer;
+  cursor: default;
   text-align: left;
-  transition:
-    transform var(--motion-normal) var(--ease-soft),
-    filter var(--motion-normal) var(--ease-soft),
-    box-shadow var(--motion-normal) var(--ease-soft);
 }
 
-.mode-card:hover {
-  filter: brightness(1.06);
-  transform: translateY(-2px);
-}
-
-.mode-card:active {
-  transform: scale(0.985);
-}
-
-.mode-card:focus-visible,
 .primary-button:focus-visible,
 .element-choice:focus-visible,
 .back-button:focus-visible,
@@ -837,8 +823,8 @@
   }
 
   .element-choice .blob-mascot {
-    width: 48px;
-    height: 41px;
+    width: 44px;
+    height: 37px;
   }
 
   .choice-name {
