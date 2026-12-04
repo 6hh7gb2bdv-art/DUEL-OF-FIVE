@@ -37,6 +37,7 @@ DUEL OF FIVE is a five-element simultaneous-choice duel built around opponent re
 - Matrix balance and reciprocity tests.
 - Match initialization and target-score validation.
 - Hidden first-choice / handoff transition tests.
+- Runtime validation for unknown element IDs.
 - Round resolution, draw scoring, match completion and alternating starter tests.
 - Invalid action tests.
 
