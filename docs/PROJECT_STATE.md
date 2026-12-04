@@ -35,6 +35,7 @@ DUEL OF FIVE is a five-element simultaneous-choice duel built around opponent re
 
 - Exhaustive tests over all 25 ordered matchups.
 - Matrix balance and reciprocity tests.
+- Runtime validation tests for unknown element IDs.
 - Match initialization and target-score validation.
 - Hidden first-choice / handoff transition tests.
 - Runtime validation for unknown element IDs.
@@ -48,7 +49,8 @@ DUEL OF FIVE is a five-element simultaneous-choice duel built around opponent re
 - Matchmaking, server-authoritative state, accounts, persistence and ranked play are not implemented.
 - CSS blobs are placeholders, not final transparent 3D mascot assets.
 - Cloudflare configuration/deployment has not yet been done.
-- CI verification for the latest engine and UI integration is pending.
+- The isolated game engine passed a strict TypeScript check and a standalone runtime check of all 25 matchups, reciprocity, draws and first-to-three scoring.
+- The full Vitest suite and Vite production build have not yet been confirmed green in GitHub Actions. The earlier CI runs failed in the obsolete auto-format/auto-push step before reaching lint, tests or build.
 - Earlier npm install output reported three dependency audit findings (one moderate and two critical); these require a targeted review before release.
 
 ## Working rules
