@@ -154,9 +154,9 @@ export default function App() {
             <div className="mascot-cloud mascot-cloud-left" />
             <div className="mascot-cloud mascot-cloud-right" />
             <div className="mascot-line">
-              {ELEMENTS.map((element, index) => (
-                <div className={`hero-mascot hero-mascot-${index + 1}`} key={element.id}>
-                  <BlobMascot color={element.color} size={index === 2 ? "large" : "medium"} />
+              {ELEMENTS.map((element) => (
+                <div className="hero-mascot" key={element.id}>
+                  <BlobMascot color={element.color} size="medium" />
                 </div>
               ))}
             </div>
