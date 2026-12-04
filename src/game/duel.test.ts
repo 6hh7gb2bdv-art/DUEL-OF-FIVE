@@ -169,12 +169,8 @@ describe("solo match state", () => {
   });
 
   it("rejects invalid element IDs for either side", () => {
-    expect(() =>
-      resolveMatchRound(createMatchState(), "unknown" as ElementId, "ignis"),
-    ).toThrow();
-    expect(() =>
-      resolveMatchRound(createMatchState(), "ignis", "unknown" as ElementId),
-    ).toThrow();
+    expect(() => resolveMatchRound(createMatchState(), "unknown" as ElementId, "ignis")).toThrow();
+    expect(() => resolveMatchRound(createMatchState(), "ignis", "unknown" as ElementId)).toThrow();
   });
 
   it("returns stable outcome labels", () => {

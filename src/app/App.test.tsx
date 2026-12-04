@@ -3,15 +3,15 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
-(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean })
-  .IS_REACT_ACT_ENVIRONMENT = true;
+(globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT =
+  true;
 
 let container: HTMLDivElement;
 let root: Root;
 
 function clickButton(name: string) {
-  const button = Array.from(container.querySelectorAll("button")).find(
-    (candidate) => candidate.textContent?.includes(name),
+  const button = Array.from(container.querySelectorAll("button")).find((candidate) =>
+    candidate.textContent?.includes(name),
   );
 
   if (!button) {
@@ -54,8 +54,8 @@ describe("solo AI game interface", () => {
   it("resolves and reveals the human and AI choices after confirmation", () => {
     clickButton("Jouer contre l’IA");
 
-    const ignis = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent?.includes("Ignis"),
+    const ignis = Array.from(container.querySelectorAll("button")).find((button) =>
+      button.textContent?.includes("Ignis"),
     );
 
     if (!ignis) {
@@ -76,8 +76,8 @@ describe("solo AI game interface", () => {
     vi.mocked(Math.random).mockReturnValue(0.2);
     clickButton("Jouer contre l’IA");
 
-    const ignis = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent?.includes("Ignis"),
+    const ignis = Array.from(container.querySelectorAll("button")).find((button) =>
+      button.textContent?.includes("Ignis"),
     );
 
     if (!ignis) {

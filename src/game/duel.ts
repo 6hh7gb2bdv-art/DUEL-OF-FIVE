@@ -72,10 +72,7 @@ export function isElementId(value: unknown): value is ElementId {
   return ELEMENTS.some((element) => element.id === value);
 }
 
-export function resolveRound(
-  player1Choice: ElementId,
-  player2Choice: ElementId,
-): RoundOutcome {
+export function resolveRound(player1Choice: ElementId, player2Choice: ElementId): RoundOutcome {
   if (!isElementId(player1Choice) || !isElementId(player2Choice)) {
     throw new Error("Both selections must be valid element IDs.");
   }

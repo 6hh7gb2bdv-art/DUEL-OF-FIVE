@@ -2,12 +2,7 @@ import { useState, type CSSProperties } from "react";
 import BlobMascot from "../components/BlobMascot";
 import { chooseAiElement } from "../game/ai";
 import { ELEMENTS, type ElementId } from "../game/elements";
-import {
-  createMatchState,
-  resolveMatchRound,
-  startNextRound,
-  type MatchState,
-} from "../game/duel";
+import { createMatchState, resolveMatchRound, startNextRound, type MatchState } from "../game/duel";
 
 type Screen = "home" | "duel";
 
@@ -56,12 +51,8 @@ export default function App() {
 
   if (screen === "duel" && match) {
     const selected = getElement(draftChoice);
-    const playerElement = match.lastRound
-      ? getElement(match.lastRound.player1Choice)
-      : null;
-    const aiElement = match.lastRound
-      ? getElement(match.lastRound.player2Choice)
-      : null;
+    const playerElement = match.lastRound ? getElement(match.lastRound.player1Choice) : null;
+    const aiElement = match.lastRound ? getElement(match.lastRound.player2Choice) : null;
     const isSelecting = match.status === "selecting";
     const isRoundComplete = match.status === "round-complete";
     const isFinished = match.status === "finished";
@@ -84,11 +75,7 @@ export default function App() {
       <main className="app-shell">
         <div className="app-frame duel-frame">
           <header className="topbar">
-            <button
-              className="back-button fluffy-surface"
-              onClick={returnHome}
-              type="button"
-            >
+            <button className="back-button fluffy-surface" onClick={returnHome} type="button">
               <span aria-hidden="true">←</span>
               <span>Accueil</span>
             </button>
@@ -140,18 +127,14 @@ export default function App() {
                 <span className="mode-overline">IA</span>
                 <strong>{match.score.player2}</strong>
               </span>
-              <span className="mode-description">
-                Premier à {match.targetScore} points
-              </span>
+              <span className="mode-description">Premier à {match.targetScore} points</span>
             </div>
 
             {isSelecting && (
               <div className="element-section">
                 <div className="section-heading">
                   <span>CHOISIS TON ÉLÉMENT</span>
-                  <span className="selection-count">
-                    {selected ? "1 / 1" : "CHOISIS 1"}
-                  </span>
+                  <span className="selection-count">{selected ? "1 / 1" : "CHOISIS 1"}</span>
                 </div>
                 <div className="element-grid">
                   {ELEMENTS.map((element) => {
@@ -182,42 +165,39 @@ export default function App() {
               </div>
             )}
 
-            {(isRoundComplete || isFinished) &&
-              match.lastRound &&
-              playerElement &&
-              aiElement && (
-                <>
-                  <div className="opponent-strip fluffy-surface">
-                    <BlobMascot color={playerElement.color} size="small" />
-                    <div>
-                      <span className="strip-label">TOI</span>
-                      <p>{playerElement.name}</p>
-                    </div>
-                    <span className="coming-chip">VS</span>
-                    <BlobMascot color={aiElement.color} size="small" />
-                    <div>
-                      <span className="strip-label">IA</span>
-                      <p>{aiElement.name}</p>
-                    </div>
+            {(isRoundComplete || isFinished) && match.lastRound && playerElement && aiElement && (
+              <>
+                <div className="opponent-strip fluffy-surface">
+                  <BlobMascot color={playerElement.color} size="small" />
+                  <div>
+                    <span className="strip-label">TOI</span>
+                    <p>{playerElement.name}</p>
                   </div>
-                  <div className="locked-message fluffy-surface" role="status">
-                    <div>
-                      <strong>
-                        {match.lastRound.outcome === "draw"
-                          ? "Égalité — aucun point."
-                          : match.lastRound.outcome === "player1"
-                            ? "Tu remportes la manche."
-                            : "L'IA remporte la manche."}
-                      </strong>
-                      <span>
-                        {match.lastRound.outcome === "draw"
-                          ? "Vous avez choisi le même élément."
-                          : "Un point est ajouté au score du gagnant."}
-                      </span>
-                    </div>
+                  <span className="coming-chip">VS</span>
+                  <BlobMascot color={aiElement.color} size="small" />
+                  <div>
+                    <span className="strip-label">IA</span>
+                    <p>{aiElement.name}</p>
                   </div>
-                </>
-              )}
+                </div>
+                <div className="locked-message fluffy-surface" role="status">
+                  <div>
+                    <strong>
+                      {match.lastRound.outcome === "draw"
+                        ? "Égalité — aucun point."
+                        : match.lastRound.outcome === "player1"
+                          ? "Tu remportes la manche."
+                          : "L'IA remporte la manche."}
+                    </strong>
+                    <span>
+                      {match.lastRound.outcome === "draw"
+                        ? "Vous avez choisi le même élément."
+                        : "Un point est ajouté au score du gagnant."}
+                    </span>
+                  </div>
+                </div>
+              </>
+            )}
 
             <div className="duel-action-area">
               {isSelecting && (
@@ -227,9 +207,7 @@ export default function App() {
                   onClick={confirmSelection}
                   type="button"
                 >
-                  <span>
-                    {selected ? "Confirmer mon choix" : "Choisis un élément"}
-                  </span>
+                  <span>{selected ? "Confirmer mon choix" : "Choisis un élément"}</span>
                   <span className="button-arrow" aria-hidden="true">
                     →
                   </span>
@@ -263,8 +241,7 @@ export default function App() {
               )}
 
               <p className="prototype-note">
-                Duel solo contre une IA. Les deux choix sont révélés à la fin de
-                chaque manche.
+                Duel solo contre une IA. Les deux choix sont révélés à la fin de chaque manche.
               </p>
             </div>
           </section>
@@ -332,9 +309,7 @@ export default function App() {
               <span className="mode-copy">
                 <span className="mode-overline">SOLO · CONTRE IA</span>
                 <strong id="mode-title">Duel classique</strong>
-                <span className="mode-description">
-                  Choix simultanés · Premier à 3 points
-                </span>
+                <span className="mode-description">Choix simultanés · Premier à 3 points</span>
               </span>
               <span className="mode-arrow" aria-hidden="true">
                 →
