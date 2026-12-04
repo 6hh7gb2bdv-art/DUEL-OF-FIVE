@@ -27,6 +27,24 @@ jobs:
         run: npm ci
       - name: Audit dependencies
         run: npm audit --json > npm-audit.json || true
+      - name: Format files for review
+        run: |
+          npm run format
+          mkdir -p /tmp/prettier-formatted
+          while IFS= read -r -d '' file; do
+            mkdir -p "/tmp/prettier-formatted/$(dirname "$file")"
+            cp "$file" "/tmp/prettier-formatted/$file"
+          done < <(git diff --name-only -z)
+          cd /tmp/prettier-formatted
+          zip -qr "$GITHUB_WORKSPACE/prettier-output.zip" .
+      - name: Preserve formatted files for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prettier-formatted-files
+          path: prettier-output.zip
+          if-no-files-found: warn
+          retention-days: 3
       - name: Check formatting
         run: npm run format:check
       - name: Lint
