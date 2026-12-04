@@ -52,10 +52,13 @@
 - [ ] Verify all checks on the current main commit.
 - [ ] Decide whether AI difficulty levels are required.
 
-## Phase 4 — Cloudflare frontend deployment
+## Phase 4 — Cloudflare Workers deployment
 
-- [ ] Connect the GitHub repository to Cloudflare Pages.
-- [ ] Configure build command `npm run build` and output directory `dist`.
+- [ ] Connect the GitHub repository to Cloudflare Workers Builds.
+- [ ] Select `main` as the production branch.
+- [ ] Configure build command `npm run build` and deploy command `npx wrangler deploy`.
+- [ ] Review the generated Wrangler configuration and ensure SPA fallback is enabled.
+- [ ] Deploy the static solo app to its `workers.dev` preview/production URL.
 - [ ] Verify production build and mobile access.
 - [ ] Confirm free-tier limits; do not enable paid services.
 

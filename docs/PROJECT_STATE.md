@@ -20,39 +20,46 @@ There is no local two-player pass-and-play mode on one phone.
 - Local AI opponent in `src/game/ai.ts`, currently uniform random selection among the five elements.
 - Injectable AI random source for deterministic tests.
 - Solo UI: player chooses, AI chooses, both results are revealed and score updates.
+- Win, next-round, replay and return-home flows.
 - No local two-player handoff UI.
 - Existing CSS files were not changed for the solo AI integration.
 
-## Tests
+## Test inventory
 
-- Exhaustive tests over all 25 ordered matchups.
-- Matrix balance and reciprocity tests.
-- Runtime validation for unknown element IDs.
-- Match initialization and target-score validation.
-- Round resolution, draw scoring, match completion and invalid transition tests.
-- AI selection tests for all five element buckets and invalid random values.
-- React UI tests for starting a solo match, resolving a round, revealing choices and advancing the score.
-- Previous verified run: 44 tests passed, lint and production build succeeded on commit `dc3be9f`; that run predates the latest solo UI test additions.
-- Current-head CI has not yet been observed. The workflow now generates a temporary lockfile before `npm ci`, and captures the npm audit report and lockfile as short-lived artifacts so they can be reviewed and committed deliberately.
+The current source defines 58 tests across four test files:
+
+- 42 rules-engine tests, including all 25 ordered matchups and solo match state.
+- 10 AI selection tests, including all element buckets and invalid random values.
+- 2 element catalogue tests.
+- 4 React UI tests, including solo entry, result reveal, score progression, match victory and replay.
+
+## Validation history
+
+- Commit `dc3be9f`: the earlier engine-only version passed 44 tests, lint and a production build in GitHub Actions. This predates the AI integration and React solo UI.
+- Commit `03d05b5`: CI failed before lint/tests/build because the workflow requested npm's dependency cache while no lockfile was committed. The logs show the failure occurred during Node setup, not in application code.
+- The current workflow removes that cache dependency, generates a temporary lockfile before `npm ci`, runs formatting, lint, tests and build, and uploads short-lived lockfile and npm audit artifacts.
+- The current solo UI and its tests have not yet been validated by a completed CI run on the current source head. Do not treat the older green run as validation of this code.
 
 ## Current limitations
 
 - The AI is random and does not adapt to player behavior.
 - Difficulty levels are not implemented.
 - Online matchmaking, server-authoritative state, accounts, persistence and ranked play are not implemented.
-- Cloudflare Pages has not been connected to the repository yet.
-- npm install previously reported three dependency audit findings (one moderate and two critical). The detailed audit report has not yet been retrieved; no vulnerability is claimed fixed.
-- A committed `package-lock.json` is still missing. Reproducible installation is not complete until the generated lockfile is reviewed and committed.
+- Cloudflare deployment is not connected yet.
+- A committed `package-lock.json` is still missing; the generated lockfile must be reviewed and committed before calling dependency installation reproducible.
+- npm audit previously reported three findings (one moderate and two critical). The detailed report has not yet been reviewed; no vulnerability is claimed fixed.
 
 ## Deployment target
 
-Cloudflare Pages is the intended static frontend host:
+Cloudflare Workers Builds is the intended Git-connected deployment target for this new React + Vite app:
 
-- Build command: `npm run build`
-- Output directory: `dist`
+- Repository: `6hh7gb2bdv-art/DUEL-OF-FIVE`
 - Production branch: `main`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Initial runtime: static assets with SPA fallback; no backend Worker or database is required for solo mode.
 
-The Cloudflare account connection and deployment authorization require the repository owner to complete the external dashboard step.
+Cloudflare's current guidance recommends Workers Builds for new Git-connected applications. If Wrangler configuration is not present, Wrangler can auto-detect the project and create a configuration change for review. The Cloudflare account connection and GitHub repository authorization require the repository owner to complete the external dashboard step.
 
 ## Working rules
 
