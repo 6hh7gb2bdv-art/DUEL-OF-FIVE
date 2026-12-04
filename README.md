@@ -1,18 +1,20 @@
 # DUEL OF FIVE
 
-A simultaneous-selection 1v1 strategy game built around five elements, opponent reading and adaptive play.
+A five-element competitive duel built around secret choices, anticipation and adaptive play.
 
-## Product
+## Current prototype
 
-Each player secretly chooses one of five elements. Every element defeats exactly two others, loses to exactly two and draws against itself.
+The home screen offers one mode: Duel classique. The current playable build supports two players passing one device: each selects an element privately, the choices are revealed after both submissions, and the first player to three points wins. The player who starts first alternates each round.
 
-## Current prototype — UI foundation
+Online matchmaking and secure server-authoritative multiplayer are not connected yet.
 
-The first visual flow contains a home screen with one mode (Duel classique), plus a duel entry screen with local element selection. All five blobs share the same shape and proportions; only their color changes. Matchmaking and live simultaneous play are not connected yet.
+## Rules and engine
+
+Each element defeats exactly two others, loses to exactly two, and draws against itself. The full 25-pair matrix and typed match state machine live in `src/game/duel.ts`.
 
 ## Visual direction
 
-Glossy gel/blob mascots sharing one silhouette across five colors, paired with a tactile fluffy interface. See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) and [docs/UI_SCREENS.md](docs/UI_SCREENS.md).
+Five blobs share one silhouette and proportions, differentiated by color. The interface uses a tactile fluffy visual language. See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) and [docs/UI_SCREENS.md](docs/UI_SCREENS.md).
 
 ## Documentation
 
@@ -25,7 +27,7 @@ Glossy gel/blob mascots sharing one silhouette across five colors, paired with a
 
 ## Planned stack
 
-React + TypeScript + Vite, with Cloudflare for hosting and future backend services. The next engineering milestone is to verify the visual flow and implement the tested five-element rules engine.
+React + TypeScript + Vite, with Cloudflare for hosting and future backend services.
 
 ## License
 
