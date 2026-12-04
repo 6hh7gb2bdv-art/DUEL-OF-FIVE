@@ -4,7 +4,6 @@ import { chooseAiElement } from "../game/ai";
 import { ELEMENTS, type ElementId } from "../game/elements";
 import {
   createMatchState,
-  getOutcomeLabel,
   resolveMatchRound,
   startNextRound,
   type MatchState,
