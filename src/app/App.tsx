@@ -1,248 +1,180 @@
 import { useState, type CSSProperties } from "react";
-import BlobMascot from "../components/BlobMascot";
-import { chooseAiElement } from "../game/ai";
 import { ELEMENTS, type ElementId } from "../game/elements";
-import { createMatchState, resolveMatchRound, startNextRound, type MatchState } from "../game/duel";
 
 type Screen = "home" | "duel";
 
-function getElement(elementId: ElementId | null) {
-  return ELEMENTS.find((element) => element.id === elementId) ?? null;
+function ElementArtwork({
+  element,
+  className = "",
+}: {
+  element: (typeof ELEMENTS)[number];
+  className?: string;
+}) {
+  return (
+    <span
+      className={`element-art element-art--${element.id} ${className}`}
+      style={{ "--element-color": element.color } as CSSProperties}
+      aria-hidden="true"
+    >
+      <span className="element-fallback">
+        <span className="element-feature" />
+        <span className="element-eyes">
+          <i />
+          <i />
+        </span>
+        <span className="element-mouth" />
+      </span>
+      <img
+        src={`/assets/elements/${element.id}.webp`}
+        alt=""
+        onLoad={(event) => event.currentTarget.parentElement?.classList.add("has-asset")}
+        onError={(event) => {
+          event.currentTarget.hidden = true;
+        }}
+      />
+    </span>
+  );
+}
+
+function UnknownArtwork() {
+  return (
+    <span className="unknown-art" aria-hidden="true">
+      <span />
+      <i>?</i>
+    </span>
+  );
+}
+
+function BrandDots() {
+  return (
+    <span className="brand-dots" aria-hidden="true">
+      {ELEMENTS.map((element) => (
+        <i key={element.id} style={{ backgroundColor: element.color }} />
+      ))}
+    </span>
+  );
+}
+
+function ScorePips() {
+  return (
+    <div className="score-pips" aria-label="0 point sur 3">
+      <i />
+      <i />
+      <i />
+    </div>
+  );
 }
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home");
-  const [match, setMatch] = useState<MatchState | null>(null);
-  const [draftChoice, setDraftChoice] = useState<ElementId | null>(null);
+  const [selectedElement, setSelectedElement] = useState<ElementId | null>(null);
+  const selected = ELEMENTS.find((element) => element.id === selectedElement) ?? null;
 
   const openDuel = () => {
-    setMatch(createMatchState(3));
-    setDraftChoice(null);
+    setSelectedElement(null);
     setScreen("duel");
   };
 
   const returnHome = () => {
+    setSelectedElement(null);
     setScreen("home");
-    setMatch(null);
-    setDraftChoice(null);
   };
 
-  const confirmSelection = () => {
-    if (!match || !draftChoice || match.status !== "selecting") {
-      return;
-    }
-
-    const opponentChoice = chooseAiElement();
-    setMatch(resolveMatchRound(match, draftChoice, opponentChoice));
-    setDraftChoice(null);
-  };
-
-  const continueRound = () => {
-    if (match?.status === "round-complete") {
-      setMatch(startNextRound(match));
-      setDraftChoice(null);
-    }
-  };
-
-  const replayMatch = () => {
-    setMatch(createMatchState(3));
-    setDraftChoice(null);
-  };
-
-  if (screen === "duel" && match) {
-    const selected = getElement(draftChoice);
-    const playerElement = match.lastRound ? getElement(match.lastRound.player1Choice) : null;
-    const aiElement = match.lastRound ? getElement(match.lastRound.player2Choice) : null;
-    const isSelecting = match.status === "selecting";
-    const isRoundComplete = match.status === "round-complete";
-    const isFinished = match.status === "finished";
-
-    const title = isFinished
-      ? match.winner === "player1"
-        ? "Tu remportes le duel."
-        : "L'IA remporte le duel."
-      : isRoundComplete
-        ? "Manche terminée."
-        : "À toi de jouer.";
-
-    const description = isFinished
-      ? "La partie est terminée."
-      : isRoundComplete
-        ? "Les deux choix ont été révélés."
-        : "Choisis ton élément. L'IA choisira le sien.";
-
+  if (screen === "duel") {
     return (
       <main className="app-shell">
         <div className="app-frame duel-frame">
-          <header className="topbar">
-            <button className="back-button fluffy-surface" onClick={returnHome} type="button">
+          <header className="duel-topbar">
+            <button className="back-button puffy-button" onClick={returnHome} type="button">
               <span aria-hidden="true">←</span>
               <span>Accueil</span>
             </button>
-            <div className="brand-lockup" aria-label="Duel of Five">
-              <span className="brand-dots" aria-hidden="true">
-                {ELEMENTS.map((element) => (
-                  <i key={element.id} style={{ backgroundColor: element.color }} />
-                ))}
-              </span>
-              <span>DUEL OF FIVE</span>
+            <div className="round-indicator">
+              <span className="round-dots" aria-hidden="true"><i /><i /></span>
+              <span>MANCHE 1</span>
+              <b>•</b>
+              <span>Premier à 3 points</span>
             </div>
           </header>
 
           <section className="duel-content" aria-labelledby="duel-title">
-            <div className="screen-kicker">
-              <span className="kicker-dot" />
-              {isFinished
-                ? "MATCH TERMINÉ"
-                : isRoundComplete
-                  ? "RÉSULTAT DE LA MANCHE"
-                  : `MANCHE ${match.roundNumber} · À TOI`}
+            <div className="duel-heading">
+              <h1 className="duel-title" id="duel-title">À toi de jouer !</h1>
+              <p className="duel-intro">Choisis ton élément, l’IA va choisir le sien.</p>
             </div>
-            <h1 className="duel-title" id="duel-title">
-              {title}
-            </h1>
-            <p className="duel-intro">{description}</p>
 
-            <div className="opponent-strip fluffy-surface">
-              <span className="opponent-orb" aria-hidden="true">
-                <span />
-              </span>
-              <div>
-                <span className="strip-label">ADVERSAIRE</span>
-                <p>Intelligence artificielle</p>
+            <div className="arena" aria-label="Arène du duel">
+              <div className="player-column">
+                <article className="player-card player-card--human">
+                  <div className="player-card-heading">
+                    <span>TOI</span>
+                    <strong className="score-badge score-badge--human">0</strong>
+                  </div>
+                  <div className={`player-slot ${selected ? "player-slot--selected" : ""}`}>
+                    {selected ? (
+                      <ElementArtwork element={selected} className="slot-art" />
+                    ) : (
+                      <span className="slot-question">?</span>
+                    )}
+                  </div>
+                  <p className="slot-caption">{selected ? selected.name : "Choisis ton élément"}</p>
+                </article>
+                <ScorePips />
               </div>
-              <span className="coming-chip">IA</span>
-            </div>
 
-            <div className="mode-card fluffy-surface" aria-label="Score de la partie">
-              <span className="mode-copy">
-                <span className="mode-overline">TOI</span>
-                <strong>{match.score.player1}</strong>
-              </span>
-              <span className="mode-copy">
-                <span className="mode-overline">MANCHE {match.roundNumber}</span>
-                <strong>—</strong>
-              </span>
-              <span className="mode-copy">
-                <span className="mode-overline">IA</span>
-                <strong>{match.score.player2}</strong>
-              </span>
-              <span className="mode-description">Premier à {match.targetScore} points</span>
-            </div>
+              <span className="versus-badge" aria-label="contre">VS</span>
 
-            {isSelecting && (
-              <div className="element-section">
-                <div className="section-heading">
-                  <span>CHOISIS TON ÉLÉMENT</span>
-                  <span className="selection-count">{selected ? "1 / 1" : "CHOISIS 1"}</span>
-                </div>
-                <div className="element-grid">
-                  {ELEMENTS.map((element) => {
-                    const active = draftChoice === element.id;
-
-                    return (
-                      <button
-                        aria-pressed={active}
-                        className={`element-choice fluffy-surface${active ? " is-selected" : ""}`}
-                        key={element.id}
-                        onClick={() => setDraftChoice(element.id)}
-                        style={{ "--element-color": element.color } as CSSProperties}
-                        type="button"
-                      >
-                        <span className="choice-glow" />
-                        <BlobMascot color={element.color} size="medium" />
-                        <span className="choice-name">{element.name}</span>
-                        <span className="choice-label">{element.label}</span>
-                        {active && (
-                          <span className="selected-mark" aria-label="Sélectionné">
-                            ✓
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="player-column">
+                <article className="player-card player-card--ai">
+                  <div className="player-card-heading">
+                    <span>IA</span>
+                    <strong className="score-badge score-badge--ai">0</strong>
+                  </div>
+                  <div className="ai-slot">
+                    <UnknownArtwork />
+                  </div>
+                  <p className="slot-caption slot-caption--ai">En attente</p>
+                </article>
+                <ScorePips />
               </div>
-            )}
+            </div>
 
-            {(isRoundComplete || isFinished) && match.lastRound && playerElement && aiElement && (
-              <>
-                <div className="opponent-strip fluffy-surface">
-                  <BlobMascot color={playerElement.color} size="small" />
-                  <div>
-                    <span className="strip-label">TOI</span>
-                    <p>{playerElement.name}</p>
-                  </div>
-                  <span className="coming-chip">VS</span>
-                  <BlobMascot color={aiElement.color} size="small" />
-                  <div>
-                    <span className="strip-label">IA</span>
-                    <p>{aiElement.name}</p>
-                  </div>
-                </div>
-                <div className="locked-message fluffy-surface" role="status">
-                  <div>
-                    <strong>
-                      {match.lastRound.outcome === "draw"
-                        ? "Égalité — aucun point."
-                        : match.lastRound.outcome === "player1"
-                          ? "Tu remportes la manche."
-                          : "L'IA remporte la manche."}
-                    </strong>
-                    <span>
-                      {match.lastRound.outcome === "draw"
-                        ? "Vous avez choisi le même élément."
-                        : "Un point est ajouté au score du gagnant."}
-                    </span>
-                  </div>
-                </div>
-              </>
-            )}
+            <section className="element-selector" aria-labelledby="selector-title">
+              <h2 id="selector-title">CHOISIS TON ÉLÉMENT</h2>
+              <div className="element-capsules">
+                {ELEMENTS.map((element) => {
+                  const active = selectedElement === element.id;
+                  return (
+                    <button
+                      aria-pressed={active}
+                      className={`element-capsule element-capsule--${element.id}${active ? " is-selected" : ""}`}
+                      key={element.id}
+                      onClick={() => setSelectedElement(element.id)}
+                      style={{ "--element-color": element.color } as CSSProperties}
+                      type="button"
+                    >
+                      <span className="capsule-art-well">
+                        <ElementArtwork element={element} className="capsule-art" />
+                      </span>
+                      <span className="capsule-name">{element.name}</span>
+                      <span className="capsule-label">{element.label}</span>
+                      <span className="capsule-check" aria-hidden="true">✓</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
 
             <div className="duel-action-area">
-              {isSelecting && (
-                <button
-                  className="primary-button fluffy-surface"
-                  disabled={!draftChoice}
-                  onClick={confirmSelection}
-                  type="button"
-                >
-                  <span>{selected ? "Confirmer mon choix" : "Choisis un élément"}</span>
-                  <span className="button-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </button>
-              )}
-
-              {isRoundComplete && (
-                <button
-                  className="primary-button fluffy-surface"
-                  onClick={continueRound}
-                  type="button"
-                >
-                  <span>Manche suivante</span>
-                  <span className="button-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </button>
-              )}
-
-              {isFinished && (
-                <button
-                  className="primary-button fluffy-surface"
-                  onClick={replayMatch}
-                  type="button"
-                >
-                  <span>Rejouer</span>
-                  <span className="button-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </button>
-              )}
-
-              <p className="prototype-note">
-                Duel solo contre une IA. Les deux choix sont révélés à la fin de chaque manche.
-              </p>
+              <button
+                className="primary-button puffy-button"
+                disabled={!selectedElement}
+                type="button"
+                title="La validation de manche sera raccordée dans la phase suivante."
+              >
+                <span>VALIDER MON CHOIX</span>
+                <span className="button-arrow" aria-hidden="true">→</span>
+              </button>
             </div>
           </section>
         </div>
@@ -253,92 +185,63 @@ export default function App() {
   return (
     <main className="app-shell">
       <div className="app-frame home-frame">
-        <header className="topbar">
+        <header className="home-topbar">
           <div className="brand-lockup" aria-label="Duel of Five">
-            <span className="brand-dots" aria-hidden="true">
-              {ELEMENTS.map((element) => (
-                <i key={element.id} style={{ backgroundColor: element.color }} />
-              ))}
-            </span>
+            <BrandDots />
             <span>DUEL OF FIVE</span>
           </div>
-          <span className="beta-chip">PREVIEW</span>
+          <span className="preview-chip puffy-pill">PREVIEW</span>
         </header>
 
         <section className="home-content" aria-labelledby="home-title">
-          <div className="mascot-stage" aria-hidden="true">
-            <div className="mascot-cloud mascot-cloud-left" />
-            <div className="mascot-cloud mascot-cloud-right" />
-            <div className="mascot-line">
+          <div className="showcase" aria-label="Les cinq éléments">
+            <div className="showcase-stage">
               {ELEMENTS.map((element) => (
-                <div className="hero-mascot" key={element.id}>
-                  <BlobMascot color={element.color} size="medium" />
+                <div className={`showcase-character showcase-character--${element.id}`} key={element.id}>
+                  <ElementArtwork element={element} className="showcase-art" />
                 </div>
               ))}
             </div>
+            <div className="showcase-shelf" />
+            <div className="showcase-shadow" />
           </div>
 
           <div className="home-copy">
-            <div className="screen-kicker">
-              <span className="kicker-dot" />
-              LE DUEL DES CINQ ÉLÉMENTS
-            </div>
+            <p className="home-kicker"><span>•</span> LE DUEL DES CINQ ÉLÉMENTS <span>•</span></p>
             <h1 className="home-title" id="home-title">
-              Lis ton adversaire.
-              <span>Choisis ton élément.</span>
+              <span>Lis ton adversaire.</span>
+              <strong>Choisis ton élément.</strong>
             </h1>
-            <p className="home-subtitle">
-              Cinq forces. Un adversaire. À toi d’avoir le dernier mot.
-            </p>
+            <p className="home-subtitle">Cinq forces. Un adversaire. À toi d’avoir le dernier mot.</p>
           </div>
 
           <section className="mode-section" aria-labelledby="mode-title">
             <div className="section-heading">
               <span>MODE DE JEU</span>
-              <span className="selection-count">1 DISPONIBLE</span>
+              <span>1 DISPONIBLE</span>
             </div>
-            <div className="mode-card fluffy-surface">
+            <div className="mode-card">
               <span className="mode-emblem" aria-hidden="true">
                 <span className="mode-emblem-ring" />
-                <span className="mode-emblem-dots">
-                  {ELEMENTS.map((element) => (
-                    <i key={element.id} style={{ backgroundColor: element.color }} />
-                  ))}
-                </span>
+                <BrandDots />
               </span>
               <span className="mode-copy">
                 <span className="mode-overline">SOLO · CONTRE IA</span>
                 <strong id="mode-title">Duel classique</strong>
                 <span className="mode-description">Choix simultanés · Premier à 3 points</span>
               </span>
-              <span className="mode-arrow" aria-hidden="true">
-                →
-              </span>
+              <span className="mode-arrow" aria-hidden="true">➜</span>
             </div>
-
-            <button
-              className="primary-button fluffy-surface home-cta"
-              onClick={openDuel}
-              type="button"
-            >
+            <button className="primary-button puffy-button home-cta" onClick={openDuel} type="button">
               <span>Jouer contre l’IA</span>
-              <span className="button-arrow" aria-hidden="true">
-                →
-              </span>
+              <span className="button-arrow" aria-hidden="true">➜</span>
             </button>
           </section>
         </section>
 
-        <footer className="home-footer">
-          <span>IGNIS</span>
-          <i />
-          <span>AQUA</span>
-          <i />
-          <span>TERRA</span>
-          <i />
-          <span>FULGUR</span>
-          <i />
-          <span>SYLVA</span>
+        <footer className="home-footer" aria-label="Les cinq éléments">
+          <span>IGNIS</span><i>•</i><span>AQUA</span><i>•</i><span>TERRA</span>
+          <i>•</i><span>FULGUR</span><i>•</i><span>SYLVA</span>
         </footer>
       </div>
     </main>
