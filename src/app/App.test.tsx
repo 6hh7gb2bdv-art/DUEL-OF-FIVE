@@ -95,4 +95,35 @@ describe("solo AI game interface", () => {
     expect(container.textContent).toContain("MANCHE 2");
     expect(container.querySelectorAll(".element-choice")).toHaveLength(5);
   });
+  it("finishes a best-of-five-point match and allows a replay", () => {
+    vi.mocked(Math.random).mockReturnValue(0.2);
+    clickButton("Jouer contre l’IA");
+
+    for (let round = 0; round < 3; round += 1) {
+      const ignis = Array.from(container.querySelectorAll("button")).find(
+        (button) => button.textContent?.includes("Ignis"),
+      );
+
+      if (!ignis) {
+        throw new Error("Ignis choice was not found.");
+      }
+
+      act(() => ignis.click());
+      clickButton("Confirmer mon choix");
+
+      if (round < 2) {
+        clickButton("Manche suivante");
+      }
+    }
+
+    expect(container.textContent).toContain("Tu remportes le duel.");
+    expect(container.textContent).toContain("Rejouer");
+
+    clickButton("Rejouer");
+
+    expect(container.textContent).toContain("MANCHE 1");
+    expect(container.textContent).toContain("CHOISIS TON ÉLÉMENT");
+    expect(container.querySelectorAll(".element-choice")).toHaveLength(5);
+  });
+
 });
