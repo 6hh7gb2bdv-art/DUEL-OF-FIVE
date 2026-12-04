@@ -29,17 +29,20 @@ Five blobs share one silhouette and proportions, differentiated by color. The in
 
 ## Planned stack
 
-React + TypeScript + Vite, with Cloudflare Pages for hosting and Cloudflare services considered for future online backend functionality.
+React + TypeScript + Vite. The solo frontend is deployed as static assets on Cloudflare Workers; Cloudflare services may support a future online backend.
 
 ## Cloudflare deployment
 
-The production target is Cloudflare Workers Builds. Connect this repository in the Cloudflare dashboard and configure:
+The current production Worker has already been deployed manually. To enable automatic Git-connected deployments, connect that existing Worker through Cloudflare Workers Builds rather than creating a second Worker:
 
-- Production branch: `main`
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
+1. Open Cloudflare Dashboard → Workers & Pages → select the existing production Worker.
+2. Open Settings → Builds → Connect and authorize the GitHub integration if prompted.
+3. Select repository `6hh7gb2bdv-art/DUEL-OF-FIVE` and production branch `main`.
+4. Set build command `npm run build` and deploy command `npx wrangler deploy`.
 
-The committed `wrangler.jsonc` serves the Vite `dist/` output as static assets and enables SPA fallback. The first deployment requires the repository owner to authorize GitHub and select the Cloudflare account in the dashboard. Do not add account IDs, API tokens or other secrets to this repository.
+The committed `wrangler.jsonc` serves Vite's `dist/` output as static assets and enables SPA fallback. Its Worker name is currently `duel-of-five`. Cloudflare requires this value to match the existing Worker's name exactly; if the deployed Worker has a different name, update the `name` field before connecting Builds. Do not create a duplicate Worker to work around a name mismatch.
+
+The repository does not need Cloudflare account IDs, API tokens or deployment secrets for this Git integration. The repository owner must authorize the GitHub app in Cloudflare's dashboard.
 
 ## License
 
