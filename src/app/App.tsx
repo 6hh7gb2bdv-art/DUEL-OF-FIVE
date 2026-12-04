@@ -148,12 +148,16 @@ export default function App() {
                 <article className="player-card player-card--human">
                   <div className="player-card-heading">
                     <span>TOI</span>
-                    <strong className="score-badge score-badge--human">{match.score.player1}</strong>
+                    <strong className="score-badge score-badge--human">
+                      {match.score.player1}
+                    </strong>
                   </div>
                   <div className={`player-slot ${selected ? "player-slot--selected" : ""}`}>
                     {match.lastRound ? (
                       <ElementArtwork
-                        element={ELEMENTS.find((element) => element.id === match.lastRound!.player1Choice)!}
+                        element={ELEMENTS.find(
+                          (element) => element.id === match.lastRound!.player1Choice,
+                        )!}
                         className="slot-art"
                       />
                     ) : selected ? (
@@ -164,7 +168,8 @@ export default function App() {
                   </div>
                   <p className="slot-caption">
                     {match.lastRound
-                      ? ELEMENTS.find((element) => element.id === match.lastRound.player1Choice)?.name
+                      ? ELEMENTS.find((element) => element.id === match.lastRound.player1Choice)
+                          ?.name
                       : selected
                         ? selected.name
                         : "Choisis ton élément"}
@@ -190,7 +195,9 @@ export default function App() {
                       <UnknownArtwork />
                     )}
                   </div>
-                  <p className="slot-caption slot-caption--ai">{opponentElement?.name ?? "En attente"}</p>
+                  <p className="slot-caption slot-caption--ai">
+                    {opponentElement?.name ?? "En attente"}
+                  </p>
                 </article>
                 <ScorePips score={match.score.player2} />
               </div>
@@ -240,9 +247,15 @@ export default function App() {
                   </span>
                 </button>
               ) : (
-                <button className="primary-button puffy-button" onClick={advanceMatch} type="button">
+                <button
+                  className="primary-button puffy-button"
+                  onClick={advanceMatch}
+                  type="button"
+                >
                   <span>{match.status === "finished" ? "REJOUER" : "MANCHE SUIVANTE"}</span>
-                  <span className="button-arrow" aria-hidden="true">→</span>
+                  <span className="button-arrow" aria-hidden="true">
+                    →
+                  </span>
                 </button>
               )}
             </div>
