@@ -101,6 +101,7 @@ export default function App() {
     }
   };
 
+  const resolvedPlayerChoice = match.lastRound?.player1Choice;
   const opponentChoice = match.lastRound?.player2Choice;
   const opponentElement = ELEMENTS.find((element) => element.id === opponentChoice) ?? null;
 
@@ -168,8 +169,7 @@ export default function App() {
                   </div>
                   <p className="slot-caption">
                     {match.lastRound
-                      ? ELEMENTS.find((element) => element.id === match.lastRound.player1Choice)
-                          ?.name
+                      ? ELEMENTS.find((element) => element.id === resolvedPlayerChoice)?.name
                       : selected
                         ? selected.name
                         : "Choisis ton élément"}
