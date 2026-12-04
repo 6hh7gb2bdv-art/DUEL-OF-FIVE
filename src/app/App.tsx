@@ -152,14 +152,23 @@ export default function App() {
                   </div>
                   <div className={`player-slot ${selected ? "player-slot--selected" : ""}`}>
                     {match.lastRound ? (
-                      <ElementArtwork element={ELEMENTS.find((element) => element.id === match.lastRound!.player1Choice)!} className="slot-art" />
+                      <ElementArtwork
+                        element={ELEMENTS.find((element) => element.id === match.lastRound!.player1Choice)!}
+                        className="slot-art"
+                      />
                     ) : selected ? (
                       <ElementArtwork element={selected} className="slot-art" />
                     ) : (
                       <span className="slot-question">?</span>
                     )}
                   </div>
-                  <p className="slot-caption">{match.lastRound ? ELEMENTS.find((element) => element.id === match.lastRound.player1Choice)?.name : selected ? selected.name : "Choisis ton élément"}</p>
+                  <p className="slot-caption">
+                    {match.lastRound
+                      ? ELEMENTS.find((element) => element.id === match.lastRound.player1Choice)?.name
+                      : selected
+                        ? selected.name
+                        : "Choisis ton élément"}
+                  </p>
                 </article>
                 <ScorePips score={match.score.player1} />
               </div>
@@ -175,7 +184,11 @@ export default function App() {
                     <strong className="score-badge score-badge--ai">{match.score.player2}</strong>
                   </div>
                   <div className="ai-slot">
-                    {opponentElement ? <ElementArtwork element={opponentElement} className="slot-art" /> : <UnknownArtwork />}
+                    {opponentElement ? (
+                      <ElementArtwork element={opponentElement} className="slot-art" />
+                    ) : (
+                      <UnknownArtwork />
+                    )}
                   </div>
                   <p className="slot-caption slot-caption--ai">{opponentElement?.name ?? "En attente"}</p>
                 </article>
@@ -215,9 +228,16 @@ export default function App() {
 
             <div className="duel-action-area">
               {match.status === "selecting" ? (
-                <button className="primary-button puffy-button" disabled={!selectedElement} onClick={validateChoice} type="button">
+                <button
+                  className="primary-button puffy-button"
+                  disabled={!selectedElement}
+                  onClick={validateChoice}
+                  type="button"
+                >
                   <span>VALIDER MON CHOIX</span>
-                  <span className="button-arrow" aria-hidden="true">→</span>
+                  <span className="button-arrow" aria-hidden="true">
+                    →
+                  </span>
                 </button>
               ) : (
                 <button className="primary-button puffy-button" onClick={advanceMatch} type="button">
