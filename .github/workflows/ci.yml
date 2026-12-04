@@ -31,6 +31,14 @@ jobs:
           BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
           npm run format
+          mkdir -p "$RUNNER_TEMP/formatted-ui"
+          cp src/app/App.tsx src/styles/global.css src/styles/tokens.css index.html "$RUNNER_TEMP/formatted-ui/"
+          git fetch origin "$BRANCH"
+          git checkout -B "$BRANCH" "origin/$BRANCH"
+          cp "$RUNNER_TEMP/formatted-ui/App.tsx" src/app/App.tsx
+          cp "$RUNNER_TEMP/formatted-ui/global.css" src/styles/global.css
+          cp "$RUNNER_TEMP/formatted-ui/tokens.css" src/styles/tokens.css
+          cp "$RUNNER_TEMP/formatted-ui/index.html" index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/app/App.tsx src/styles/global.css src/styles/tokens.css index.html
