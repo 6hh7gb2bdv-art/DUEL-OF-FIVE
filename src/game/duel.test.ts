@@ -2,16 +2,12 @@ import { describe, expect, it } from "vitest";
 import { ELEMENTS, type ElementId } from "./elements";
 import {
   MATCHUP_MATRIX,
-  resolveMatchRound,
-  beginOpponentSelection,
   createMatchState,
   getOutcomeLabel,
-  getPlayerLabel,
   isElementId,
+  resolveMatchRound,
   resolveRound,
   startNextRound,
-  submitSelection,
-  type PlayerId,
 } from "./duel";
 
 const elementIds = ELEMENTS.map((element) => element.id);
@@ -76,7 +72,7 @@ describe("five-element matchup matrix", () => {
     }
   });
 
-  it("has the expected 10 wins for each player across all ordered non-draw pairs", () => {
+  it("has 10 wins for each side and 5 draws across all ordered pairs", () => {
     const outcomes = elementIds.flatMap((player1Choice) =>
       elementIds.map((player2Choice) => resolveRound(player1Choice, player2Choice)),
     );
@@ -87,31 +83,14 @@ describe("five-element matchup matrix", () => {
   });
 });
 
-describe("match state machine", () => {
-  function playRound(
-    initialState: ReturnType<typeof createMatchState>,
-    player1Choice: ElementId,
-    player2Choice: ElementId,
-  ) {
-    const first = initialState.activePlayer;
-    const firstChoice = first === "player1" ? player1Choice : player2Choice;
-    const afterFirst = submitSelection(initialState, first, firstChoice);
-    const readyForSecond = beginOpponentSelection(afterFirst);
-    const second: PlayerId = readyForSecond.activePlayer;
-    return submitSelection(
-      readyForSecond,
-      second,
-      second === "player1" ? player1Choice : player2Choice,
-    );
-  }
-
-  it("starts with player 1 and a zero score", () => {
+describe("solo match state", () => {
+  it("starts with a zero score and a selection phase", () => {
     const state = createMatchState();
 
     expect(state.status).toBe("selecting");
-    expect(state.activePlayer).toBe("player1");
     expect(state.score).toEqual({ player1: 0, player2: 0 });
     expect(state.targetScore).toBe(3);
+    expect(state.roundNumber).toBe(1);
   });
 
   it("rejects a target score that is not a positive integer", () => {
@@ -120,55 +99,44 @@ describe("match state machine", () => {
     expect(() => createMatchState(1.5)).toThrow();
   });
 
-  it("locks the first choice without resolving or exposing a result", () => {
-    const state = createMatchState();
-    const next = submitSelection(state, "player1", "ignis");
-
-    expect(next.status).toBe("handoff");
-    expect(next.activePlayer).toBe("player2");
-    expect(next.lastRound).toBeNull();
-    expect(next.score).toEqual({ player1: 0, player2: 0 });
-    expect(next.choices).toEqual({ player1: "ignis", player2: null });
-  });
-
-  it("requires the handoff before the second player can select", () => {
-    const state = submitSelection(createMatchState(), "player1", "ignis");
-
-    expect(() => submitSelection(state, "player2", "aqua")).toThrow();
-    expect(beginOpponentSelection(state).status).toBe("selecting");
-  });
-
-  it("resolves both choices only after the second player submits", () => {
-    const first = submitSelection(createMatchState(), "player1", "ignis");
-    const secondTurn = beginOpponentSelection(first);
-    const resolved = submitSelection(secondTurn, "player2", "aqua");
+  it("resolves the human and AI choices together", () => {
+    const resolved = resolveMatchRound(createMatchState(), "ignis", "aqua");
 
     expect(resolved.status).toBe("round-complete");
+    expect(resolved.choices).toEqual({ player1: "ignis", player2: "aqua" });
     expect(resolved.lastRound?.outcome).toBe("player1");
     expect(resolved.score).toEqual({ player1: 1, player2: 0 });
   });
 
-  it("does not award points for a draw", () => {
-    const resolved = playRound(createMatchState(), "terra", "terra");
+  it("awards no points when both sides choose the same element", () => {
+    const resolved = resolveMatchRound(createMatchState(), "terra", "terra");
 
     expect(resolved.status).toBe("round-complete");
     expect(resolved.lastRound?.outcome).toBe("draw");
     expect(resolved.score).toEqual({ player1: 0, player2: 0 });
   });
 
-  it("finishes as soon as a player reaches the target score", () => {
-    const resolved = playRound(createMatchState(1), "ignis", "aqua");
+  it("finishes as soon as the human reaches the target score", () => {
+    const resolved = resolveMatchRound(createMatchState(1), "ignis", "aqua");
 
     expect(resolved.status).toBe("finished");
     expect(resolved.winner).toBe("player1");
     expect(resolved.score).toEqual({ player1: 1, player2: 0 });
   });
 
+  it("finishes as soon as the AI reaches the target score", () => {
+    const resolved = resolveMatchRound(createMatchState(1), "ignis", "fulgur");
+
+    expect(resolved.status).toBe("finished");
+    expect(resolved.winner).toBe("player2");
+    expect(resolved.score).toEqual({ player1: 0, player2: 1 });
+  });
+
   it("plays to the default target score of three points", () => {
     let state = createMatchState();
 
     for (let round = 0; round < 3; round += 1) {
-      state = playRound(state, "ignis", "fulgur");
+      state = resolveMatchRound(state, "ignis", "fulgur");
       if (round < 2) {
         state = startNextRound(state);
       }
@@ -180,67 +148,38 @@ describe("match state machine", () => {
     expect(state.roundNumber).toBe(3);
   });
 
-  it("alternates the first player on the next round", () => {
-    const roundOne = playRound(createMatchState(), "ignis", "aqua");
-    const roundTwo = startNextRound(roundOne);
+  it("starts a clean next round and preserves the score", () => {
+    const firstRound = resolveMatchRound(createMatchState(), "ignis", "aqua");
+    const nextRound = startNextRound(firstRound);
 
-    expect(roundTwo.roundNumber).toBe(2);
-    expect(roundTwo.firstPlayer).toBe("player2");
-    expect(roundTwo.activePlayer).toBe("player2");
-    expect(roundTwo.choices).toEqual({ player1: null, player2: null });
-    expect(roundTwo.score).toEqual({ player1: 1, player2: 0 });
+    expect(nextRound.roundNumber).toBe(2);
+    expect(nextRound.status).toBe("selecting");
+    expect(nextRound.choices).toEqual({ player1: null, player2: null });
+    expect(nextRound.lastRound).toBeNull();
+    expect(nextRound.score).toEqual({ player1: 1, player2: 0 });
   });
 
-  it("rejects duplicate or out-of-phase actions", () => {
+  it("rejects invalid transitions and duplicate round resolution", () => {
     const initial = createMatchState();
 
-    expect(() => beginOpponentSelection(initial)).toThrow();
     expect(() => startNextRound(initial)).toThrow();
 
-    const afterFirst = submitSelection(initial, "player1", "ignis");
-    expect(() => submitSelection(afterFirst, "player1", "aqua")).toThrow();
-    expect(() => submitSelection(initial, "player1", "unknown" as ElementId)).toThrow();
-  });
-
-  it("returns stable player and outcome labels", () => {
-    expect(getPlayerLabel("player1")).toBe("Joueur 1");
-    expect(getPlayerLabel("player2")).toBe("Joueur 2");
-    expect(getOutcomeLabel("draw")).toBe("Égalité");
-    expect(getOutcomeLabel("player1")).toBe("Victoire du joueur 1");
-    expect(getOutcomeLabel("player2")).toBe("Victoire du joueur 2");
-  });
-});
-
-
-describe("simultaneous solo rounds", () => {
-  it("resolves the human and AI choices together without a handoff", () => {
-    const resolved = resolveMatchRound(createMatchState(), "ignis", "aqua");
-
-    expect(resolved.status).toBe("round-complete");
-    expect(resolved.choices).toEqual({ player1: "ignis", player2: "aqua" });
-    expect(resolved.lastRound?.outcome).toBe("player1");
-    expect(resolved.score).toEqual({ player1: 1, player2: 0 });
-  });
-
-  it("awards no points when the human and AI choose the same element", () => {
-    const resolved = resolveMatchRound(createMatchState(), "terra", "terra");
-
-    expect(resolved.status).toBe("round-complete");
-    expect(resolved.lastRound?.outcome).toBe("draw");
-    expect(resolved.score).toEqual({ player1: 0, player2: 0 });
-  });
-
-  it("finishes a solo match when either side reaches the target", () => {
-    const resolved = resolveMatchRound(createMatchState(1), "ignis", "fulgur");
-
-    expect(resolved.status).toBe("finished");
-    expect(resolved.winner).toBe("player2");
-    expect(resolved.score).toEqual({ player1: 0, player2: 1 });
-  });
-
-  it("rejects resolving a second time before starting the next round", () => {
-    const resolved = resolveMatchRound(createMatchState(), "ignis", "aqua");
-
+    const resolved = resolveMatchRound(initial, "ignis", "aqua");
     expect(() => resolveMatchRound(resolved, "terra", "sylva")).toThrow();
+  });
+
+  it("rejects invalid element IDs for either side", () => {
+    expect(() =>
+      resolveMatchRound(createMatchState(), "unknown" as ElementId, "ignis"),
+    ).toThrow();
+    expect(() =>
+      resolveMatchRound(createMatchState(), "ignis", "unknown" as ElementId),
+    ).toThrow();
+  });
+
+  it("returns stable outcome labels", () => {
+    expect(getOutcomeLabel("draw")).toBe("Égalité");
+    expect(getOutcomeLabel("player1")).toBe("Victoire du joueur");
+    expect(getOutcomeLabel("player2")).toBe("Victoire de l'adversaire");
   });
 });
