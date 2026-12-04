@@ -1495,3 +1495,55 @@ body {
     gap: 2px;
   }
 }
+
+/* Preview game rules dialog */
+.preview-chip {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.rules-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(18, 3, 12, 0.72);
+}
+
+.rules-panel {
+  width: min(100%, 440px);
+  padding: 30px 26px 26px;
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.12), transparent 48%),
+    linear-gradient(155deg, #5a1534, #2b081b);
+  box-shadow: var(--puffy-prune);
+  color: #fff7fb;
+}
+
+.rules-panel h2 {
+  margin: 0 0 18px;
+  color: #ff9ac8;
+  font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rules-panel p {
+  margin: 12px 0;
+  color: #f7d8e8;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.rules-close {
+  min-height: 58px;
+  justify-content: center;
+  margin-top: 20px;
+  text-align: center;
+}
