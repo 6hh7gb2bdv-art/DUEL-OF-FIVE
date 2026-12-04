@@ -55,7 +55,10 @@ export default function App() {
               <span aria-hidden="true">←</span> Accueil
             </button>
             <div className="round-indicator">
-              <span className="round-dots" aria-hidden="true"><i /><i /></span>
+              <span className="round-dots" aria-hidden="true">
+                <i />
+                <i />
+              </span>
               <strong>MANCHE 1</strong>
               <span>• Premier à 3 points</span>
             </div>
@@ -96,7 +99,10 @@ export default function App() {
                   <span className="score-inset">0</span>
                 </div>
                 <div className="ai-slot">
-                  <span className="ai-silhouette"><i /><b /></span>
+                  <span className="ai-silhouette">
+                    <i />
+                    <b />
+                  </span>
                   <span className="ai-question">?</span>
                 </div>
                 <span className="slot-caption">Adversaire</span>
@@ -104,8 +110,16 @@ export default function App() {
             </div>
 
             <div className="score-track" aria-label="Score : 0 sur 3 pour chaque joueur">
-              <div className="score-balls" aria-hidden="true"><i /><i /><i /></div>
-              <div className="score-balls ai-balls" aria-hidden="true"><i /><i /><i /></div>
+              <div className="score-balls" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
+              <div className="score-balls ai-balls" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
             </div>
 
             <section className="element-board" aria-labelledby="element-board-title">
@@ -134,7 +148,9 @@ export default function App() {
 
             <button className="puffy-button primary-button" disabled={!selected} type="button">
               <span>VALIDER MON CHOIX</span>
-              <span className="button-arrow" aria-hidden="true">→</span>
+              <span className="button-arrow" aria-hidden="true">
+                →
+              </span>
             </button>
           </section>
         </div>
@@ -182,25 +198,39 @@ export default function App() {
             </div>
             <div className="mode-card puffy-light">
               <div className="mode-emblem" aria-hidden="true">
-                <span className="emblem-ring"><BrandDots /></span>
+                <span className="emblem-ring">
+                  <BrandDots />
+                </span>
               </div>
               <div className="mode-copy">
                 <span>SOLO · CONTRE IA</span>
                 <strong id="mode-title">Duel classique</strong>
                 <p>Choix simultanés · Premier à 3 points</p>
               </div>
-              <span className="mode-arrow" aria-hidden="true">➜</span>
+              <span className="mode-arrow" aria-hidden="true">
+                ➜
+              </span>
             </div>
-            <button className="puffy-button primary-button home-cta" onClick={openDuel} type="button">
+            <button
+              className="puffy-button primary-button home-cta"
+              onClick={openDuel}
+              type="button"
+            >
               <span>Jouer contre l’IA</span>
-              <span className="button-arrow" aria-hidden="true">→</span>
+              <span className="button-arrow" aria-hidden="true">
+                →
+              </span>
             </button>
           </section>
         </section>
 
         <footer className="home-footer">
-          <span>IGNIS</span><i /> <span>AQUA</span><i /> <span>TERRA</span><i />
-          <span>FULGUR</span><i /> <span>SYLVA</span>
+          <span>IGNIS</span>
+          <i /> <span>AQUA</span>
+          <i /> <span>TERRA</span>
+          <i />
+          <span>FULGUR</span>
+          <i /> <span>SYLVA</span>
         </footer>
       </div>
     </main>
