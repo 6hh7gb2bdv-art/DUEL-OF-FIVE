@@ -75,6 +75,25 @@ describe("Puffy two-screen interface", () => {
     expect(validation?.disabled).toBe(false);
   });
 
+  it("resolves a selected round, updates the score and starts the next round", () => {
+    clickButton("Jouer contre l’IA");
+    clickButton("Ignis");
+    clickButton("VALIDER MON CHOIX");
+
+    expect(container.querySelector(".ai-slot")?.textContent).not.toContain("?");
+    expect(container.textContent).toMatch(/Égalité|Victoire du joueur|Victoire de l'adversaire/);
+    expect(container.querySelector(".score-badge--human")?.textContent).toMatch(/^[0-3]$/);
+    expect(container.querySelector(".score-badge--ai")?.textContent).toMatch(/^[0-3]$/);
+    expect(container.querySelectorAll(".score-pips i.is-filled").length).toBeLessThanOrEqual(3);
+    expect(container.querySelector(".element-capsule--ignis")?.hasAttribute("disabled")).toBe(true);
+
+    clickButton("MANCHE SUIVANTE");
+    expect(container.textContent).toContain("MANCHE 2");
+    expect(container.textContent).toContain("Choisis ton élément, l’IA va choisir le sien.");
+    expect(container.querySelector(".score-badge--human")?.textContent).not.toBe("");
+    expect(container.querySelector(".ai-slot")?.textContent).toContain("?");
+  });
+
   it("moves the active selection when another capsule is selected", () => {
     clickButton("Jouer contre l’IA");
     clickButton("Ignis");
