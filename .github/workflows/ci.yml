@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   quality:
@@ -55,6 +55,30 @@ jobs:
         run: npm test
       - name: Production build
         run: npm run build
+      - name: Commit verified dependency snapshot
+        if: success() && github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'deps/audit-lockfile' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/format-changes"
+          while IFS= read -r -d '' file; do
+            mkdir -p "$RUNNER_TEMP/format-changes/$(dirname "$file")"
+            cp "$file" "$RUNNER_TEMP/format-changes/$file"
+          done < <(git diff --name-only -z)
+          cp package-lock.json "$RUNNER_TEMP/package-lock.json"
+          git fetch origin "$BRANCH"
+          git checkout -B "$BRANCH" "origin/$BRANCH"
+          cp "$RUNNER_TEMP/package-lock.json" package-lock.json
+          cp -a "$RUNNER_TEMP/format-changes/." .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          if ! git diff --cached --quiet; then
+            git commit -m "style: apply Prettier formatting baseline"
+          fi
+          git add package-lock.json
+          git commit -m "build: commit audited dependency lockfile"
+          git push origin "HEAD:$BRANCH"
       - name: Preserve dependency audit report
         if: always()
         uses: actions/upload-artifact@v4
