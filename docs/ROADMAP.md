@@ -18,8 +18,8 @@
 - [x] Add a GitHub Actions workflow.
 - [x] Create CSS token layer.
 - [x] Add a basic app shell.
-- [ ] Verify a clean install from a committed lockfile.
-- [ ] Verify formatting, lint, test and production build in CI.
+- [ ] Commit and verify a reproducible dependency lockfile.
+- [ ] Verify formatting, lint, tests and production build on the current main commit.
 
 ## Phase 2 — Initial visual flow
 
@@ -33,22 +33,33 @@
 - [ ] Replace CSS mascot placeholders with final transparent blob assets.
 - [x] Preserve the existing visual system while adding game interactions.
 
-## Phase 3 — Rules engine and local duel
+## Phase 3 — Solo mode against AI
 
 - [x] Define strongly typed element IDs.
 - [x] Implement the full 5 × 5 matchup matrix.
 - [x] Add tests for all 25 ordered matchups.
 - [x] Test two wins, two losses and one draw per element.
 - [x] Test reciprocal outcomes.
-- [x] Implement round resolution.
-- [x] Implement a first-to-3 local match.
+- [x] Implement simultaneous round resolution.
+- [x] Implement a first-to-3 solo match.
 - [x] Implement tie handling.
-- [x] Alternate the player who selects first between rounds.
-- [x] Reject duplicate and out-of-phase selections.
-- [x] Add local two-player pass-and-play flow with hidden first selection.
-- [ ] Confirm all tests and build pass in GitHub Actions.
+- [x] Add a local AI opponent with uniform random selection.
+- [x] Keep AI selection independent from the rules engine.
+- [x] Reveal both choices only after the player confirms.
+- [x] Add score, next round and replay flows.
+- [x] Remove local two-player pass-and-play.
+- [x] Add unit tests for AI selection and solo UI flow.
+- [ ] Verify all checks on the current main commit.
+- [ ] Decide whether AI difficulty levels are required.
 
-## Phase 4 — Online 1v1
+## Phase 4 — Cloudflare frontend deployment
+
+- [ ] Connect the GitHub repository to Cloudflare Pages.
+- [ ] Configure build command `npm run build` and output directory `dist`.
+- [ ] Verify production build and mobile access.
+- [ ] Confirm free-tier limits; do not enable paid services.
+
+## Phase 5 — Online 1v1
 
 - [ ] Select matchmaking model.
 - [ ] Add Cloudflare Worker API.
@@ -59,7 +70,7 @@
 - [ ] Handle disconnect, reconnect and abandoned games.
 - [ ] Test two independent browser sessions.
 
-## Phase 5 — Accounts and persistence
+## Phase 6 — Accounts and persistence
 
 - [ ] Define account/authentication approach.
 - [ ] Add D1 schema only when required.
@@ -68,7 +79,7 @@
 - [ ] Add data retention and privacy decisions.
 - [ ] Keep personal data minimal.
 
-## Phase 6 — Statistics and psychology layer
+## Phase 7 — Statistics and psychology layer
 
 - [ ] Compute element usage counts.
 - [ ] Compute win/loss/draw rates.
@@ -77,7 +88,7 @@
 - [ ] Mark automatic or forfeited selections explicitly.
 - [ ] Avoid presenting tiny samples as reliable tendencies.
 
-## Phase 7 — Competitive systems
+## Phase 8 — Competitive systems
 
 - [ ] Select and test a rating model.
 - [ ] Add rating history.
@@ -85,16 +96,15 @@
 - [ ] Add streaks and personal records.
 - [ ] Add tournament support only after match reliability is established.
 
-## Phase 8 — Quality and release
+## Phase 9 — Quality and release
 
 - [ ] Review dependency audit findings.
 - [ ] Test concurrent matches and failure cases.
 - [ ] Verify Cloudflare free quotas.
-- [ ] Configure production deployment.
 - [ ] Perform small closed playtest.
 - [ ] Review rematch rate and player comprehension.
 - [ ] Publish only after core reliability is demonstrated.
 
 ## Release principle
 
-The first public prototype should prove that the core duel is understandable, fair, responsive and replayable. Advanced competition and account features must not delay that proof.
+The first public prototype should prove that the solo duel is understandable, fair, responsive and replayable. Online competition and account features must not delay that proof.
