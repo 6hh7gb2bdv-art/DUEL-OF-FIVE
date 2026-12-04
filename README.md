@@ -38,7 +38,6 @@ The production target is Cloudflare Workers Builds. Connect this repository in t
 - Production branch: `main`
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
-- Preview command: `npx wrangler versions upload` (only configure if the project preview workflow is enabled and verified)
 
 The committed `wrangler.jsonc` serves the Vite `dist/` output as static assets and enables SPA fallback. The first deployment requires the repository owner to authorize GitHub and select the Cloudflare account in the dashboard. Do not add account IDs, API tokens or other secrets to this repository.
 
