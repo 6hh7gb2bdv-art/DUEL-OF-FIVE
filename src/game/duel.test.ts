@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ELEMENTS, type ElementId } from "./elements";
 import {
   MATCHUP_MATRIX,
+  resolveMatchRound,
   beginOpponentSelection,
   createMatchState,
   getOutcomeLabel,
@@ -207,5 +208,39 @@ describe("match state machine", () => {
     expect(getOutcomeLabel("draw")).toBe("Égalité");
     expect(getOutcomeLabel("player1")).toBe("Victoire du joueur 1");
     expect(getOutcomeLabel("player2")).toBe("Victoire du joueur 2");
+  });
+});
+
+
+describe("simultaneous solo rounds", () => {
+  it("resolves the human and AI choices together without a handoff", () => {
+    const resolved = resolveMatchRound(createMatchState(), "ignis", "aqua");
+
+    expect(resolved.status).toBe("round-complete");
+    expect(resolved.choices).toEqual({ player1: "ignis", player2: "aqua" });
+    expect(resolved.lastRound?.outcome).toBe("player1");
+    expect(resolved.score).toEqual({ player1: 1, player2: 0 });
+  });
+
+  it("awards no points when the human and AI choose the same element", () => {
+    const resolved = resolveMatchRound(createMatchState(), "terra", "terra");
+
+    expect(resolved.status).toBe("round-complete");
+    expect(resolved.lastRound?.outcome).toBe("draw");
+    expect(resolved.score).toEqual({ player1: 0, player2: 0 });
+  });
+
+  it("finishes a solo match when either side reaches the target", () => {
+    const resolved = resolveMatchRound(createMatchState(1), "ignis", "fulgur");
+
+    expect(resolved.status).toBe("finished");
+    expect(resolved.winner).toBe("player2");
+    expect(resolved.score).toEqual({ player1: 0, player2: 1 });
+  });
+
+  it("rejects resolving a second time before starting the next round", () => {
+    const resolved = resolveMatchRound(createMatchState(), "ignis", "aqua");
+
+    expect(() => resolveMatchRound(resolved, "terra", "sylva")).toThrow();
   });
 });
