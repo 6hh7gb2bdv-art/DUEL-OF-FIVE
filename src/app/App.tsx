@@ -1,4 +1,12 @@
 import { useState, type CSSProperties } from "react";
+import { chooseAiElement } from "../game/ai";
+import {
+  createMatchState,
+  getOutcomeLabel,
+  resolveMatchRound,
+  startNextRound,
+  type MatchState,
+} from "../game/duel";
 import { ELEMENTS, type ElementId } from "../game/elements";
 
 type Screen = "home" | "duel";
@@ -55,12 +63,12 @@ function BrandDots() {
   );
 }
 
-function ScorePips() {
+function ScorePips({ score }: { score: number }) {
   return (
-    <div className="score-pips" aria-label="0 point sur 3">
-      <i />
-      <i />
-      <i />
+    <div className="score-pips" aria-label={`${score} point${score > 1 ? "s" : ""} sur 3`}>
+      {[0, 1, 2].map((point) => (
+        <i className={point < score ? "is-filled" : ""} key={point} />
+      ))}
     </div>
   );
 }
@@ -68,13 +76,33 @@ function ScorePips() {
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home");
   const [selectedElement, setSelectedElement] = useState<ElementId | null>(null);
+  const [match, setMatch] = useState<MatchState>(() => createMatchState());
   const [rulesOpen, setRulesOpen] = useState(false);
   const selected = ELEMENTS.find((element) => element.id === selectedElement) ?? null;
 
   const openDuel = () => {
     setSelectedElement(null);
+    setMatch(createMatchState());
     setScreen("duel");
   };
+
+  const validateChoice = () => {
+    if (!selectedElement || match.status !== "selecting") return;
+    setMatch(resolveMatchRound(match, selectedElement, chooseAiElement()));
+  };
+
+  const advanceMatch = () => {
+    if (match.status === "round-complete") {
+      setMatch(startNextRound(match));
+      setSelectedElement(null);
+    } else if (match.status === "finished") {
+      setMatch(createMatchState());
+      setSelectedElement(null);
+    }
+  };
+
+  const opponentChoice = match.lastRound?.player2Choice;
+  const opponentElement = ELEMENTS.find((element) => element.id === opponentChoice) ?? null;
 
   const returnHome = () => {
     setSelectedElement(null);
@@ -95,9 +123,9 @@ export default function App() {
                 <i />
                 <i />
               </span>
-              <span>MANCHE 1</span>
+              <span>MANCHE {match.roundNumber}</span>
               <b>•</b>
-              <span>Premier à 3 points</span>
+              <span>Premier à {match.targetScore} points</span>
             </div>
           </header>
 
@@ -106,7 +134,13 @@ export default function App() {
               <h1 className="duel-title" id="duel-title">
                 À toi de jouer !
               </h1>
-              <p className="duel-intro">Choisis ton élément, l’IA va choisir le sien.</p>
+              <p className="duel-intro">
+                {match.status === "finished"
+                  ? `${match.winner === "player1" ? "Tu remportes" : "L’IA remporte"} le duel !`
+                  : match.status === "round-complete"
+                    ? getOutcomeLabel(match.lastRound!.outcome)
+                    : "Choisis ton élément, l’IA va choisir le sien."}
+              </p>
             </div>
 
             <div className="arena" aria-label="Arène du duel">
@@ -114,18 +148,20 @@ export default function App() {
                 <article className="player-card player-card--human">
                   <div className="player-card-heading">
                     <span>TOI</span>
-                    <strong className="score-badge score-badge--human">0</strong>
+                    <strong className="score-badge score-badge--human">{match.score.player1}</strong>
                   </div>
                   <div className={`player-slot ${selected ? "player-slot--selected" : ""}`}>
-                    {selected ? (
+                    {match.lastRound ? (
+                      <ElementArtwork element={ELEMENTS.find((element) => element.id === match.lastRound!.player1Choice)!} className="slot-art" />
+                    ) : selected ? (
                       <ElementArtwork element={selected} className="slot-art" />
                     ) : (
                       <span className="slot-question">?</span>
                     )}
                   </div>
-                  <p className="slot-caption">{selected ? selected.name : "Choisis ton élément"}</p>
+                  <p className="slot-caption">{match.lastRound ? ELEMENTS.find((element) => element.id === match.lastRound.player1Choice)?.name : selected ? selected.name : "Choisis ton élément"}</p>
                 </article>
-                <ScorePips />
+                <ScorePips score={match.score.player1} />
               </div>
 
               <span className="versus-badge" aria-label="contre">
@@ -136,14 +172,14 @@ export default function App() {
                 <article className="player-card player-card--ai">
                   <div className="player-card-heading">
                     <span>IA</span>
-                    <strong className="score-badge score-badge--ai">0</strong>
+                    <strong className="score-badge score-badge--ai">{match.score.player2}</strong>
                   </div>
                   <div className="ai-slot">
-                    <UnknownArtwork />
+                    {opponentElement ? <ElementArtwork element={opponentElement} className="slot-art" /> : <UnknownArtwork />}
                   </div>
-                  <p className="slot-caption slot-caption--ai">En attente</p>
+                  <p className="slot-caption slot-caption--ai">{opponentElement?.name ?? "En attente"}</p>
                 </article>
-                <ScorePips />
+                <ScorePips score={match.score.player2} />
               </div>
             </div>
 
@@ -152,9 +188,11 @@ export default function App() {
               <div className="element-capsules">
                 {ELEMENTS.map((element) => {
                   const active = selectedElement === element.id;
+                  const selectionLocked = match.status !== "selecting";
                   return (
                     <button
                       aria-pressed={active}
+                      disabled={selectionLocked}
                       className={`element-capsule element-capsule--${element.id}${active ? " is-selected" : ""}`}
                       key={element.id}
                       onClick={() => setSelectedElement(element.id)}
@@ -176,17 +214,17 @@ export default function App() {
             </section>
 
             <div className="duel-action-area">
-              <button
-                className="primary-button puffy-button"
-                disabled={!selectedElement}
-                type="button"
-                title="La validation de manche sera raccordée dans la phase suivante."
-              >
-                <span>VALIDER MON CHOIX</span>
-                <span className="button-arrow" aria-hidden="true">
-                  →
-                </span>
-              </button>
+              {match.status === "selecting" ? (
+                <button className="primary-button puffy-button" disabled={!selectedElement} onClick={validateChoice} type="button">
+                  <span>VALIDER MON CHOIX</span>
+                  <span className="button-arrow" aria-hidden="true">→</span>
+                </button>
+              ) : (
+                <button className="primary-button puffy-button" onClick={advanceMatch} type="button">
+                  <span>{match.status === "finished" ? "REJOUER" : "MANCHE SUIVANTE"}</span>
+                  <span className="button-arrow" aria-hidden="true">→</span>
+                </button>
+              )}
             </div>
           </section>
         </div>
