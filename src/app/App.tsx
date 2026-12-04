@@ -214,7 +214,11 @@ export default function App() {
         </header>
 
         {rulesOpen && (
-          <div className="rules-overlay" role="presentation" onClick={() => setRulesOpen(false)}>
+          <div
+            className="rules-overlay"
+            role="presentation"
+            onClick={() => setRulesOpen(false)}
+          >
             <section
               className="rules-panel"
               role="dialog"
@@ -223,10 +227,20 @@ export default function App() {
               onClick={(event) => event.stopPropagation()}
             >
               <h2 id="rules-title">Règles du jeu</h2>
-              <p>Choisis un élément parmi les cinq : chacun en bat deux et perd contre deux autres.</p>
-              <p>Le même élément des deux côtés donne une égalité : aucun point n’est marqué.</p>
-              <p>Le premier joueur à atteindre 3 points remporte le duel.</p>
-              <button className="primary-button puffy-button rules-close" onClick={() => setRulesOpen(false)} type="button">
+              <p>
+                Choisis un élément parmi les cinq : chacun en bat deux et perd contre deux autres.
+              </p>
+              <p>
+                Le même élément des deux côtés donne une égalité : aucun point n’est marqué.
+              </p>
+              <p>
+                Le premier joueur à atteindre 3 points remporte le duel.
+              </p>
+              <button
+                className="primary-button puffy-button rules-close"
+                onClick={() => setRulesOpen(false)}
+                type="button"
+              >
                 Compris
               </button>
             </section>
