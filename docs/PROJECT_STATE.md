@@ -51,14 +51,15 @@ The current source defines 58 tests across four test files:
 
 ## Deployment target
 
-Cloudflare Pages is the intended static frontend host:
+Cloudflare Workers Builds is the intended Git-connected deployment target for this new React + Vite app:
 
 - Repository: `6hh7gb2bdv-art/DUEL-OF-FIVE`
 - Production branch: `main`
 - Build command: `npm run build`
-- Build output directory: `dist`
+- Deploy command: `npx wrangler deploy`
+- Initial runtime: static assets with SPA fallback; no backend Worker or database is required for solo mode.
 
-Cloudflare's Git integration can deploy on pushes and provide preview builds for branches/PRs. The account connection and repository authorization require the repository owner to complete the external dashboard step.
+Cloudflare's current guidance recommends Workers Builds for new Git-connected applications. If Wrangler configuration is not present, Wrangler can auto-detect the project and create a configuration change for review. The Cloudflare account connection and GitHub repository authorization require the repository owner to complete the external dashboard step.
 
 ## Working rules
 
