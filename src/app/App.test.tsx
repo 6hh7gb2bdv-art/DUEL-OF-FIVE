@@ -1,6 +1,6 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT =
@@ -28,71 +28,49 @@ function renderApp() {
   act(() => root.render(<App />));
 }
 
-describe("solo AI game interface", () => {
-  beforeEach(() => {
-    vi.spyOn(Math, "random").mockReturnValue(0);
-    renderApp();
-  });
+describe("puffy home and duel interface", () => {
+  beforeEach(renderApp);
 
   afterEach(() => {
     act(() => root.unmount());
     container.remove();
-    vi.restoreAllMocks();
   });
 
-  it("starts a solo match against the AI from the home screen", () => {
-    expect(container.textContent).toContain("SOLO · CONTRE IA");
+  it("renders the home screen and opens the duel arena", () => {
+    expect(container.textContent).toContain("DUEL OF FIVE");
+    expect(container.textContent).toContain("Lis ton adversaire.");
+    expect(container.querySelectorAll(".showcase-item")).toHaveLength(5);
 
     clickButton("Jouer contre l’IA");
 
-    expect(container.textContent).toContain("Intelligence artificielle");
-    expect(container.textContent).toContain("CHOISIS TON ÉLÉMENT");
-    expect(container.querySelectorAll(".element-choice")).toHaveLength(5);
-    expect(container.textContent).not.toContain("Passe l'appareil");
+    expect(container.textContent).toContain("À toi de jouer !");
+    expect(container.querySelectorAll(".element-capsule")).toHaveLength(5);
+    expect(container.querySelector(".primary-button")?.hasAttribute("disabled")).toBe(true);
   });
 
-  it("resolves and reveals the human and AI choices after confirmation", () => {
+  it("selects an element, highlights its capsule and reveals it in the player slot", () => {
     clickButton("Jouer contre l’IA");
+    clickButton("Ignis");
 
-    const ignis = Array.from(container.querySelectorAll("button")).find((button) =>
-      button.textContent?.includes("Ignis"),
-    );
-
-    if (!ignis) {
-      throw new Error("Ignis choice was not found.");
-    }
-
-    act(() => ignis.click());
-    clickButton("Confirmer mon choix");
-
-    expect(container.textContent).toContain("Ignis");
-    expect(container.textContent).toContain("Égalité — aucun point.");
-    expect(container.textContent).toContain("TOI");
-    expect(container.textContent).toContain("IA");
-    expect(container.textContent).toContain("0");
+    const ignis = container.querySelector(".capsule-ignis");
+    expect(ignis?.getAttribute("aria-pressed")).toBe("true");
+    expect(ignis?.classList.contains("is-selected")).toBe(true);
+    expect(container.querySelector(".player-slot")?.textContent).toContain("Ignis");
+    expect(container.querySelector(".primary-button")?.hasAttribute("disabled")).toBe(false);
   });
 
-  it("updates the score and advances to the next round", () => {
-    vi.mocked(Math.random).mockReturnValue(0.2);
+  it("changes the selection without resolving a round and returns home cleanly", () => {
     clickButton("Jouer contre l’IA");
+    clickButton("Aqua");
+    clickButton("Terra");
 
-    const ignis = Array.from(container.querySelectorAll("button")).find((button) =>
-      button.textContent?.includes("Ignis"),
-    );
+    expect(container.querySelector(".capsule-aqua")?.getAttribute("aria-pressed")).toBe("false");
+    expect(container.querySelector(".capsule-terra")?.getAttribute("aria-pressed")).toBe("true");
+    expect(container.querySelector(".player-slot")?.textContent).toContain("Terra");
+    expect(container.textContent).not.toContain("Manche terminée");
 
-    if (!ignis) {
-      throw new Error("Ignis choice was not found.");
-    }
-
-    act(() => ignis.click());
-    clickButton("Confirmer mon choix");
-
-    expect(container.textContent).toContain("Tu remportes la manche.");
-    expect(container.textContent).toContain("1");
-
-    clickButton("Manche suivante");
-
-    expect(container.textContent).toContain("MANCHE 2");
-    expect(container.querySelectorAll(".element-choice")).toHaveLength(5);
+    clickButton("Accueil");
+    expect(container.textContent).toContain("MODE DE JEU");
+    expect(container.querySelector(".element-capsule")).toBeNull();
   });
 });
