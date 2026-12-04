@@ -36,13 +36,15 @@ jobs:
       - name: Production build
         run: npm run build
       - name: Preserve dependency audit report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: dependency-audit-report
           path: npm-audit.json
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 3
       - name: Preserve generated lockfile for repository review
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: generated-package-lock
