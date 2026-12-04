@@ -1,47 +1,55 @@
 # DUEL OF FIVE — Technical architecture
 
-## Current stage
+## Current implementation
 
-This document describes the intended architecture. It is not evidence that the services have been provisioned or deployed.
+- React + TypeScript + Vite frontend.
+- Element metadata in `src/game/elements.ts`.
+- Pure rules and match state machine in `src/game/duel.ts`.
+- Explicit 5 × 5 result matrix with all 25 ordered matchups.
+- First-to-3 local pass-and-play mode on one device.
+- Vitest tests in `src/game/duel.test.ts` and `src/game/elements.test.ts`.
+- CSS design tokens and fluffy visual styles in `src/styles/`.
+- The local match is client-side only; no Cloudflare backend is configured.
 
 ## Architecture principles
 
 1. The rules engine is pure and independent from React.
 2. Element identifiers and matchup data have one canonical source.
 3. UI components receive typed data and callbacks; they do not decide winners.
-4. In online play, the server owns match state and resolves both submissions.
+4. In online play, the server must own match state and resolve both submissions.
 5. Persistent storage is introduced only when accounts or durable history require it.
 6. Keep the first build small and free-tier compatible.
 
-## Proposed frontend
-
-- React
-- TypeScript
-- Vite
-- CSS variables for visual tokens
-- Vitest for rules and component-adjacent tests
-
-Suggested structure:
+## Current source layout
 
 ```text
 src/
   app/
+    App.tsx
   components/
-    fluffy/
-    mascot/
-  features/
-    match/
-    lobby/
-    profile/
+    BlobMascot.tsx
   game/
     elements.ts
-    matchup.ts
-    resolve-round.ts
-    score-match.ts
+    elements.test.ts
+    duel.ts
+    duel.test.ts
   styles/
     tokens.css
     global.css
 ```
+
+## Local match state machine
+
+- `selecting`: the active local player chooses one element.
+- `handoff`: the first choice is stored but not rendered; the device is passed to the other player.
+- `round-complete`: both choices are revealed, the matrix resolves the round, and the score updates.
+- `finished`: a player reaches the target score.
+
+The first player alternates between rounds. Draws do not increment the score. The engine rejects invalid IDs, duplicate submissions and invalid phase transitions.
+
+### Local trust boundary
+
+The handoff hides the first choice from ordinary on-screen view, but both choices and the match state exist in the browser's memory. This is acceptable only for a local prototype. It is not secure against browser inspection or client tampering.
 
 ## Proposed Cloudflare services
 
@@ -59,12 +67,13 @@ Do not introduce a separate realtime service until a prototype shows it is neces
 
 Cloudflare D1 is a candidate for account/profile metadata, match summaries and aggregate statistics. Do not store live ephemeral state in D1 when an authoritative in-memory match object is more appropriate.
 
-## Trust boundaries
+## Online trust boundaries
 
 - Never trust a client-provided winner or score.
 - Accept one selection per player per round.
 - Do not reveal either submitted choice until both are locked or the round times out.
 - Validate match membership on every command.
+- Validate submitted element IDs on the server.
 - Make commands idempotent where possible.
 - Use server time for deadlines.
 - Do not allow clients to overwrite opponent selection.
@@ -84,5 +93,6 @@ Cloudflare D1 is a candidate for account/profile metadata, match summaries and a
 - Matchmaking queue architecture.
 - Durable Object lifecycle and pricing/quotas.
 - Match reconnect policy.
+- Final thematic matchup mapping.
 - Final rating algorithm.
 - Data retention and account deletion behavior.
