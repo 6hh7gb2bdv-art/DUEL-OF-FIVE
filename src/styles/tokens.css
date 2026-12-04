@@ -1,98 +1,47 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+
 :root {
   color-scheme: dark;
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-
-  --color-bg: #16091f;
-  --color-bg-raised: #24102f;
-  --color-surface: #321341;
-  --color-surface-strong: #46165d;
-  --color-plum: #6d238b;
-  --color-violet: #922bc3;
-  --color-magenta: #c12a91;
-  --color-pink: #e9a0d5;
-  --color-lilac: #dcc4f2;
-  --color-cream: #fff4e8;
-  --color-text: #fff9ff;
-  --color-text-muted: #d7c2e0;
-  --color-text-dark: #311a36;
-  --color-success: #73d69a;
-  --color-warning: #ffd166;
-  --color-danger: #ff6b79;
-
-  --element-ignis: #f47718;
-  --element-aqua: #32b9e8;
-  --element-terra: #92715b;
-  --element-fulgur: #8b55d7;
-  --element-sylva: #58a96d;
-
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 24px;
-  --radius-xl: 30px;
-  --radius-pill: 999px;
-
-  --shadow-low: 0 4px 12px rgb(0 0 0 / 18%);
-  --shadow-medium: 0 10px 24px rgb(0 0 0 / 28%);
-  --shadow-high: 0 18px 40px rgb(0 0 0 / 36%);
-
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-
-  --motion-fast: 140ms;
-  --motion-normal: 190ms;
-  --motion-slow: 220ms;
-  --ease-soft: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --bg-deep: #18040c;
+  --bg-wine: #4a0e24;
+  --player-top: #f29ad1;
+  --player-bottom: #c85da0;
+  --ai-top: #5b226b;
+  --ai-bottom: #32103e;
+  --cta-top: #ff3b8d;
+  --cta-bottom: #b8145a;
+  --board-top: #7a4436;
+  --board-bottom: #4a241b;
+  --ignis: #ff7a1a;
+  --aqua: #29b6f6;
+  --terra: #795548;
+  --fulgur: #8e44ad;
+  --sylva: #66bb6a;
+  --text-light: #fff5fb;
+  --text-muted: #d7a9c2;
+  --text-dark: #43142f;
+  --radius-card: 32px;
+  --radius-pill: 9999px;
+  --puffy-highlight: inset 0 6px 10px rgba(255, 255, 255, 0.45);
+  --puffy-lowlight: inset 0 -10px 16px rgba(35, 5, 20, 0.4);
+  --puffy-contact: 0 4px 8px rgba(0, 0, 0, 0.35);
+  --puffy-shadow: 0 18px 30px -6px rgba(0, 0, 0, 0.5);
+  --puffy-pink: var(--puffy-highlight), var(--puffy-lowlight), var(--puffy-contact), var(--puffy-shadow);
+  --puffy-plum: var(--puffy-highlight), inset 0 -10px 16px rgba(17, 3, 24, 0.48), var(--puffy-contact), var(--puffy-shadow);
+  --puffy-fuchsia: inset 0 6px 10px rgba(255, 255, 255, 0.38), inset 0 -10px 16px rgba(91, 4, 39, 0.42), var(--puffy-contact), var(--puffy-shadow);
+  --ease-puffy: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  min-width: 320px;
-  min-height: 100%;
-  background: var(--color-bg);
-}
-
+* { box-sizing: border-box; }
+html, body, #root { min-width: 320px; min-height: 100%; margin: 0; }
 body {
-  min-width: 320px;
   min-height: 100vh;
-  margin: 0;
-  color: var(--color-text);
-  background:
-    radial-gradient(ellipse at 50% 0%, rgb(135 28 174 / 30%), transparent 48%),
-    radial-gradient(ellipse at 100% 65%, rgb(184 27 134 / 16%), transparent 45%), var(--color-bg);
+  color: var(--text-light);
+  background: radial-gradient(ellipse at 50% 0%, var(--bg-wine) 0%, #2d0818 48%, var(--bg-deep) 100%);
 }
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button {
-  color: inherit;
-}
-
-::selection {
-  color: var(--color-text);
-  background: var(--color-plum);
-}
+button { color: inherit; font: inherit; }
+button:focus-visible { outline: 3px solid #fff4c9; outline-offset: 4px; }
+::selection { color: white; background: #b8145a; }
