@@ -31,6 +31,17 @@ Five blobs share one silhouette and proportions, differentiated by color. The in
 
 React + TypeScript + Vite, with Cloudflare Pages for hosting and Cloudflare services considered for future online backend functionality.
 
+## Cloudflare deployment
+
+The production target is Cloudflare Workers Builds. Connect this repository in the Cloudflare dashboard and configure:
+
+- Production branch: `main`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Preview command: `npx wrangler versions upload` (only configure if the project preview workflow is enabled and verified)
+
+The committed `wrangler.jsonc` serves the Vite `dist/` output as static assets and enables SPA fallback. The first deployment requires the repository owner to authorize GitHub and select the Cloudflare account in the dashboard. Do not add account IDs, API tokens or other secrets to this repository.
+
 ## License
 
 No license has been selected yet. Do not assume the project is open-source licensed solely because the repository is public.
