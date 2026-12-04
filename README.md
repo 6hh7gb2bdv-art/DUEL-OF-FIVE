@@ -6,7 +6,7 @@ A simultaneous-selection 1v1 strategy game built around five elements, opponent 
 
 Each player secretly chooses one of five elements. Every element defeats exactly two others, loses to exactly two and draws against itself.
 
-## Current prototype
+## Current prototype — UI foundation
 
 The first visual flow contains a home screen with one mode (Duel classique), plus a duel entry screen with local element selection. All five blobs share the same shape and proportions; only their color changes. Matchmaking and live simultaneous play are not connected yet.
 
