@@ -84,6 +84,7 @@ describe("Puffy two-screen interface", () => {
     expect(container.textContent).toMatch(/Égalité|Victoire du joueur|Victoire de l'adversaire/);
     expect(container.querySelector(".score-badge--human")?.textContent).toMatch(/^[0-3]$/);
     expect(container.querySelector(".score-badge--ai")?.textContent).toMatch(/^[0-3]$/);
+    expect(container.querySelectorAll(".score-pips i.is-filled").length).toBeLessThanOrEqual(3);
     expect(container.querySelector(".element-capsule--ignis")?.hasAttribute("disabled")).toBe(true);
 
     clickButton("MANCHE SUIVANTE");
