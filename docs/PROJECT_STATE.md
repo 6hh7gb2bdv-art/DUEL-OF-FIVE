@@ -1,7 +1,7 @@
 # DUEL OF FIVE — Project state
 
 **Last updated:** 2026-12-04  
-**Project stage:** design system and technical foundation  
+**Project stage:** frontend foundation initialized  
 **Repository:** https://github.com/6hh7gb2bdv-art/DUEL-OF-FIVE
 
 ## Product summary
@@ -15,42 +15,39 @@ DUEL OF FIVE is a simultaneous-selection 1v1 game inspired by rock-paper-scissor
 - Responsive web app, mobile-first.
 - Visual references are documented in `docs/DESIGN_SYSTEM.md`.
 
-## Element identifiers
+## Repository baseline and current content
 
-- Ignis — fire — orange.
-- Aqua — water — blue/cyan.
-- Terra — earth — brown/ochre.
-- Fulgur — lightning — violet/electric.
-- Sylva — nature — green.
+The public GitHub repository was initially empty. The project documentation and a React + TypeScript + Vite frontend foundation have now been added to the `main` branch.
 
-## Repository baseline
-
-At project start, the GitHub repository was public and empty on the `main` branch. The repository owner has push/admin permissions through the connected GitHub integration.
-
-## Technical direction (provisional)
+## Technical stack initialized
 
 - React + TypeScript + Vite.
-- Cloudflare for static hosting and later backend services.
-- Vitest for unit tests.
-- ESLint + Prettier.
-- GitHub Actions for CI.
-
-The exact Cloudflare deployment architecture is not yet implemented. Real-time multiplayer should be added only after the local rules engine and single-device prototype are verified.
+- Vitest + jsdom for unit tests.
+- ESLint + TypeScript ESLint.
+- Prettier.
+- GitHub Actions CI workflow.
+- Central CSS design tokens.
+- Typed element catalogue.
+- Cloudflare deployment is not yet configured.
 
 ## Current milestone
 
-Milestone 0 — design and project foundation.
+Milestone 1 — repository and frontend foundation.
 
-Completed in this milestone:
-- Captured the game identity and product intent.
-- Documented the fluffy visual design system and mascot requirements.
-- Established initial element color tokens and responsive rules.
-- Established initial repository documentation.
+Added:
+- Project README and `.gitignore`.
+- Design system, game rules, architecture and roadmap documentation.
+- Vite application entry point and placeholder app shell.
+- Initial element catalogue and catalogue tests.
+- CSS tokens for core palette, element colors, spacing, radii, shadows and motion.
+- Initial formatting, lint, test and build scripts.
+- GitHub Actions quality workflow.
 
 Not yet completed:
-- Application scaffold and dependencies.
-- Game rules implementation and tests.
-- UI implementation.
+- Dependency lockfile and execution of local checks.
+- Full rules engine and matchup matrix tests.
+- Final mascot assets.
+- Final UI screens and fluffy components.
 - Cloudflare configuration/deployment.
 - Multiplayer.
 - Accounts and persistence.
