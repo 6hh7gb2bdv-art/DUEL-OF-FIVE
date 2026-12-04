@@ -29,7 +29,7 @@ Five blobs share one silhouette and proportions, differentiated by color. The in
 
 ## Planned stack
 
-React + TypeScript + Vite, with Cloudflare Pages for hosting and Cloudflare services considered for future online backend functionality.
+React + TypeScript + Vite, with Cloudflare Workers Builds for Git-connected deployment and Workers services considered for future online backend functionality.
 
 ## License
 
