@@ -1,6 +1,6 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT =
@@ -28,71 +28,77 @@ function renderApp() {
   act(() => root.render(<App />));
 }
 
-describe("solo AI game interface", () => {
+describe("Puffy two-screen interface", () => {
   beforeEach(() => {
-    vi.spyOn(Math, "random").mockReturnValue(0);
     renderApp();
   });
 
   afterEach(() => {
     act(() => root.unmount());
     container.remove();
-    vi.restoreAllMocks();
   });
 
-  it("starts a solo match against the AI from the home screen", () => {
-    expect(container.textContent).toContain("SOLO · CONTRE IA");
-
-    clickButton("Jouer contre l’IA");
-
-    expect(container.textContent).toContain("Intelligence artificielle");
-    expect(container.textContent).toContain("CHOISIS TON ÉLÉMENT");
-    expect(container.querySelectorAll(".element-choice")).toHaveLength(5);
-    expect(container.textContent).not.toContain("Passe l'appareil");
+  it("renders the new home screen with the five elements and solo mode", () => {
+    expect(container.textContent).toContain("DUEL OF FIVE");
+    expect(container.textContent).toContain("Lis ton adversaire.");
+    expect(container.textContent).toContain("Choisis ton élément.");
+    expect(container.textContent).toContain("Duel classique");
+    expect(container.querySelectorAll(".showcase-character")).toHaveLength(5);
+    expect(container.querySelector(".preview-chip")).not.toBeNull();
   });
 
-  it("resolves and reveals the human and AI choices after confirmation", () => {
+  it("opens the arena without resolving or calculating a round", () => {
     clickButton("Jouer contre l’IA");
 
-    const ignis = Array.from(container.querySelectorAll("button")).find((button) =>
-      button.textContent?.includes("Ignis"),
+    expect(container.textContent).toContain("À toi de jouer !");
+    expect(container.textContent).toContain("MANCHE 1");
+    expect(container.textContent).toContain("Premier à 3 points");
+    expect(container.querySelectorAll(".element-capsule")).toHaveLength(5);
+    expect(container.querySelector(".primary-button")?.hasAttribute("disabled")).toBe(true);
+    expect(container.textContent).toContain("En attente");
+  });
+
+  it("highlights a selected capsule, shows it in the human slot and enables validation", () => {
+    clickButton("Jouer contre l’IA");
+    clickButton("Ignis");
+
+    const ignis = container.querySelector<HTMLButtonElement>(".element-capsule--ignis");
+    const validation = container.querySelector<HTMLButtonElement>(
+      ".duel-action-area .primary-button",
     );
 
-    if (!ignis) {
-      throw new Error("Ignis choice was not found.");
-    }
-
-    act(() => ignis.click());
-    clickButton("Confirmer mon choix");
-
-    expect(container.textContent).toContain("Ignis");
-    expect(container.textContent).toContain("Égalité — aucun point.");
-    expect(container.textContent).toContain("TOI");
-    expect(container.textContent).toContain("IA");
-    expect(container.textContent).toContain("0");
+    expect(ignis?.getAttribute("aria-pressed")).toBe("true");
+    expect(ignis?.classList.contains("is-selected")).toBe(true);
+    expect(container.querySelector(".player-slot--selected")).not.toBeNull();
+    expect(container.querySelector(".player-slot")?.textContent).not.toContain("?");
+    expect(container.querySelector(".slot-caption")?.textContent).toBe("Ignis");
+    expect(validation?.disabled).toBe(false);
   });
 
-  it("updates the score and advances to the next round", () => {
-    vi.mocked(Math.random).mockReturnValue(0.2);
+  it("moves the active selection when another capsule is selected", () => {
     clickButton("Jouer contre l’IA");
+    clickButton("Ignis");
+    clickButton("Aqua");
 
-    const ignis = Array.from(container.querySelectorAll("button")).find((button) =>
-      button.textContent?.includes("Ignis"),
+    expect(container.querySelector(".element-capsule--ignis")?.getAttribute("aria-pressed")).toBe(
+      "false",
     );
+    expect(container.querySelector(".element-capsule--aqua")?.getAttribute("aria-pressed")).toBe(
+      "true",
+    );
+    expect(container.querySelector(".slot-caption")?.textContent).toBe("Aqua");
+  });
 
-    if (!ignis) {
-      throw new Error("Ignis choice was not found.");
-    }
+  it("returns home and clears the local selection", () => {
+    clickButton("Jouer contre l’IA");
+    clickButton("Fulgur");
+    clickButton("Accueil");
 
-    act(() => ignis.click());
-    clickButton("Confirmer mon choix");
-
-    expect(container.textContent).toContain("Tu remportes la manche.");
-    expect(container.textContent).toContain("1");
-
-    clickButton("Manche suivante");
-
-    expect(container.textContent).toContain("MANCHE 2");
-    expect(container.querySelectorAll(".element-choice")).toHaveLength(5);
+    expect(container.querySelector(".home-frame")).not.toBeNull();
+    clickButton("Jouer contre l’IA");
+    expect(container.querySelector(".slot-caption")?.textContent).toBe("Choisis ton élément");
+    expect(
+      container.querySelector<HTMLButtonElement>(".duel-action-area .primary-button")?.disabled,
+    ).toBe(true);
   });
 });

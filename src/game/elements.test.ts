@@ -12,7 +12,7 @@ describe("element catalogue", () => {
       expect(element.name.length).toBeGreaterThan(0);
       expect(element.label.length).toBeGreaterThan(0);
       expect(element.color).toMatch(/^#[0-9a-f]{6}$/i);
-      expect(element.asset).toMatch(/^\/assets\/mascot-/);
+      expect(element.asset).toMatch(/^\/assets\/elements\/(ignis|aqua|terra|fulgur|sylva)\.webp$/);
     }
   });
 });
