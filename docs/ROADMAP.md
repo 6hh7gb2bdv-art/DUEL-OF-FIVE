@@ -7,20 +7,19 @@
 - [x] Record fluffy visual direction.
 - [x] Define design tokens and component language.
 - [x] Define responsive and accessibility constraints.
-- [ ] Confirm the final matchup matrix.
-- [ ] Confirm match formats and timeout behavior.
+- [ ] Confirm the final thematic matchup mapping.
+- [x] Define the provisional balanced matchup matrix.
 
 ## Phase 1 — Repository and frontend scaffold
 
 - [x] Initialize React + TypeScript + Vite.
 - [x] Add formatting and linting configuration.
 - [x] Add Vitest configuration.
-- [x] Add a basic GitHub Actions workflow.
+- [x] Add a GitHub Actions workflow.
 - [x] Create CSS token layer.
-- [x] Add a basic app shell placeholder.
-- [ ] Add package lockfile and run clean install.
-- [ ] Verify development and production build.
-- [ ] Verify CI results.
+- [x] Add a basic app shell.
+- [ ] Verify a clean install from a committed lockfile.
+- [ ] Verify formatting, lint, test and production build in CI.
 
 ## Phase 2 — Initial visual flow
 
@@ -28,35 +27,28 @@
 - [x] Show exactly one mode: Duel classique.
 - [x] Add one primary action to access the duel.
 - [x] Build duel entry / element selection screen.
-- [x] Implement local element selection and confirmation preview.
-- [x] Add back navigation to home.
 - [x] Use one shared blob component with five color variants.
+- [x] Keep all five hero blobs identical in scale and geometry.
 - [x] Add mobile responsive layout and reduced-motion handling.
 - [ ] Replace CSS mascot placeholders with final transparent blob assets.
-- [ ] Validate screens in a browser at mobile and desktop sizes.
+- [x] Preserve the existing visual system while adding game interactions.
 
-## Phase 3 — Rules engine
+## Phase 3 — Rules engine and local duel
 
-- [ ] Confirm and approve a consistent 5-element matchup matrix.
-- [ ] Define strongly typed element IDs.
-- [ ] Implement matchup matrix in one canonical module.
-- [ ] Test all 25 matchup pairs.
-- [ ] Assert each element has exactly two wins, two losses and one draw.
-- [ ] Implement round resolution.
-- [ ] Implement match scoring (first to 3 / first to 5).
-- [ ] Implement tie handling.
-- [ ] Implement timeout and disconnect policy.
-- [ ] Keep engine pure and UI-independent.
+- [x] Define strongly typed element IDs.
+- [x] Implement the full 5 × 5 matchup matrix.
+- [x] Add tests for all 25 ordered matchups.
+- [x] Test two wins, two losses and one draw per element.
+- [x] Test reciprocal outcomes.
+- [x] Implement round resolution.
+- [x] Implement a first-to-3 local match.
+- [x] Implement tie handling.
+- [x] Alternate the player who selects first between rounds.
+- [x] Reject duplicate and out-of-phase selections.
+- [x] Add local two-player pass-and-play flow with hidden first selection.
+- [ ] Confirm all tests and build pass in GitHub Actions.
 
-## Phase 4 — Local playable prototype
-
-- [ ] Implement full round sequence and simultaneous reveal simulation.
-- [ ] Show round outcome and updated score.
-- [ ] Show match victory.
-- [ ] Add rematch and reset.
-- [ ] Test mobile and desktop interaction.
-
-## Phase 5 — Online 1v1
+## Phase 4 — Online 1v1
 
 - [ ] Select matchmaking model.
 - [ ] Add Cloudflare Worker API.
@@ -67,7 +59,7 @@
 - [ ] Handle disconnect, reconnect and abandoned games.
 - [ ] Test two independent browser sessions.
 
-## Phase 6 — Accounts and persistence
+## Phase 5 — Accounts and persistence
 
 - [ ] Define account/authentication approach.
 - [ ] Add D1 schema only when required.
@@ -76,7 +68,7 @@
 - [ ] Add data retention and privacy decisions.
 - [ ] Keep personal data minimal.
 
-## Phase 7 — Statistics and psychology layer
+## Phase 6 — Statistics and psychology layer
 
 - [ ] Compute element usage counts.
 - [ ] Compute win/loss/draw rates.
@@ -85,7 +77,7 @@
 - [ ] Mark automatic or forfeited selections explicitly.
 - [ ] Avoid presenting tiny samples as reliable tendencies.
 
-## Phase 8 — Competitive systems
+## Phase 7 — Competitive systems
 
 - [ ] Select and test a rating model.
 - [ ] Add rating history.
@@ -93,11 +85,10 @@
 - [ ] Add streaks and personal records.
 - [ ] Add tournament support only after match reliability is established.
 
-## Phase 9 — Quality and release
+## Phase 8 — Quality and release
 
-- [ ] Complete unit and integration test coverage for core rules.
+- [ ] Review dependency audit findings.
 - [ ] Test concurrent matches and failure cases.
-- [ ] Run dependency and security checks.
 - [ ] Verify Cloudflare free quotas.
 - [ ] Configure production deployment.
 - [ ] Perform small closed playtest.
