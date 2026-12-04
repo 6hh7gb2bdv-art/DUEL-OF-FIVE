@@ -1,0 +1,36 @@
+name: Format preview rules branch
+
+on:
+  push:
+    branches:
+      - feature/preview-game-rules
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/preview-game-rules
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Format App.tsx with project Prettier
+        run: npx prettier --write src/app/App.tsx
+      - name: Commit formatted file and remove temporary workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/app/App.tsx
+          git rm .github/workflows/format-preview-rules.yml
+          git commit -m "style: apply Prettier to preview rules dialog"
+          git push origin HEAD:feature/preview-game-rules
