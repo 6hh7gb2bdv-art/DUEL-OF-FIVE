@@ -12,13 +12,15 @@
 
 ## Phase 1 — Repository and frontend scaffold
 
-- [ ] Initialize React + TypeScript + Vite.
-- [ ] Add formatting and linting.
-- [ ] Add Vitest.
-- [ ] Add a basic GitHub Actions workflow.
-- [ ] Create CSS token layer.
-- [ ] Add initial app shell with no final screen design.
-- [ ] Verify local development and production build.
+- [x] Initialize React + TypeScript + Vite.
+- [x] Add formatting and linting configuration.
+- [x] Add Vitest configuration.
+- [x] Add a basic GitHub Actions workflow.
+- [x] Create CSS token layer.
+- [x] Add a basic app shell placeholder.
+- [ ] Add package lockfile and run clean install.
+- [ ] Verify development and production build.
+- [ ] Verify CI results.
 
 ## Phase 2 — Rules engine
 
@@ -82,7 +84,7 @@
 ## Phase 8 — Visual production
 
 - [ ] Produce or commission five consistent transparent mascot assets.
-- [ ] Implement fluffy design tokens and reusable components.
+- [x] Define fluffy design tokens and reusable component language.
 - [ ] Build responsive lobby and match screens.
 - [ ] Add selected, result, loading and error states.
 - [ ] Optimize images and transitions.
