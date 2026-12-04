@@ -93,7 +93,8 @@ describe("match state machine", () => {
     player2Choice: ElementId,
   ) {
     const first = initialState.activePlayer;
-    const afterFirst = submitSelection(initialState, first, first === "player1" ? player1Choice : player2Choice);
+    const firstChoice = first === "player1" ? player1Choice : player2Choice;
+    const afterFirst = submitSelection(initialState, first, firstChoice);
     const readyForSecond = beginOpponentSelection(afterFirst);
     const second: PlayerId = readyForSecond.activePlayer;
     return submitSelection(
@@ -161,7 +162,6 @@ describe("match state machine", () => {
     expect(resolved.winner).toBe("player1");
     expect(resolved.score).toEqual({ player1: 1, player2: 0 });
   });
-
 
   it("plays to the default target score of three points", () => {
     let state = createMatchState();
